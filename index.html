@@ -201,23 +201,21 @@ const byId = {}; BANK.forEach(q => byId[q.id] = q);
 const clusterOf = {}; CLUSTERS.forEach((c,i) => c.forEach(id => clusterOf[id] = i));
 const EASY = BANK.filter(q => !q.h).map(q => q.id), HARD = BANK.filter(q => q.h).map(q => q.id);
 
-let S = pauseOnLoad(load());
+let S = blank();
 function pauseOnLoad(st){ if (st.test && !st.result && st.test.deadline){ st.test.remaining = Math.max(0, st.test.deadline - Date.now()); st.test.deadline = null; } return st; }
 let screen = S.result ? "result" : "home";
 let tick = null;
 
 function blank(){ return {round:1, covered:{}, passes:{}, testNo:0, test:null, result:null, timer:true, passedTests:0}; }
-function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.covered) return Object.assign(blank(), s);}catch(e){} return blank(); }
-function save(){ S.updatedAt = Date.now(); const json = JSON.stringify(S); try{ localStorage.setItem(KEY, json); }catch(e){} idbPut(json); queueRemote(); }
-
-/* IndexedDB is the main on-device store; localStorage is a mirror. navigator.storage.persist() asks the
-   browser not to evict it when space runs low. */
-let idbP = null, idbOk = false;
+/* Progress lives only in IndexedDB. Writes are chained so they land in order.
+   navigator.storage.persist() asks the browser not to evict the data when space runs low. */
+const IDB_NAME = "cuu-duong-than-cong";
+let idbP = null, idbOk = false, writeChain = Promise.resolve();
 function idbOpen(){
   if (idbP) return idbP;
   idbP = new Promise((res, rej) => {
     try{
-      const r = indexedDB.open("cuu-duong-than-cong", 1);
+      const r = indexedDB.open(IDB_NAME, 1);
       r.onupgradeneeded = () => r.result.createObjectStore("kv");
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
@@ -230,73 +228,47 @@ async function idbGet(){
   const db = await idbOpen();
   return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(KEY); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
 }
-async function idbPut(json){
-  try{
-    const db = await idbOpen();
-    await new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(json, KEY); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
-    idbOk = true;
-  }catch(e){ idbOk = false; storeNote(); }
+function idbPut(json){
+  writeChain = writeChain.then(async () => {
+    try{
+      const db = await idbOpen();
+      await new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(json, KEY); tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); });
+      if (!idbOk){ idbOk = true; storeNote(); }
+    }catch(e){ if (idbOk){ idbOk = false; storeNote(); } }
+  });
+  return writeChain;
 }
-function adopt(theirs){
-  if (!(theirs && theirs.covered && (theirs.updatedAt || 0) > (S.updatedAt || 0))) return false;
-  S = pauseOnLoad(Object.assign(blank(), theirs));
-  const json = JSON.stringify(S);
-  try{ localStorage.setItem(KEY, json); }catch(e){}
-  idbPut(json);
-  if (screen !== "test"){ screen = S.result ? "result" : "home"; render(); }
-  return true;
-}
-async function connectLocal(){
-  try{
-    const raw = await idbGet(); idbOk = true;
-    let theirs = null; try{ if (raw) theirs = JSON.parse(raw); }catch(e){}
-    if (!adopt(theirs) && (S.updatedAt || S.testNo)) idbPut(JSON.stringify(S));
-  }catch(e){ idbOk = false; }
-  try{ if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
-  storeNote();
-}
-
-/* Account storage: progress is kept in the artifact's per-person database when the viewer can write it,
-   so it survives cleared browser data and follows the account across devices. localStorage stays as a fallback. */
-let remote = null, remoteTimer = null, remoteBusy = false, remoteDirty = false;
-function lsWorks(){ try{ localStorage.setItem("__t", "1"); const ok = localStorage.getItem("__t") === "1"; localStorage.removeItem("__t"); return ok; }catch(e){ return false; } }
+function save(){ S.updatedAt = Date.now(); idbPut(JSON.stringify(S)); }
 function storeNote(){
   const el = document.getElementById("store-note"); if (!el) return;
-  el.textContent = remote ? "Công lực được ghi vào bộ nhớ IndexedDB của trình duyệt và vào tài khoản Claude của bạn, đổi máy vẫn giữ nguyên."
-    : idbOk ? "Công lực được ghi vào bộ nhớ IndexedDB của trình duyệt này. Đổi máy hoặc trình duyệt là phải luyện lại từ đầu."
-    : lsWorks() ? "Công lực chỉ được ghi tạm trên trình duyệt này. Đổi máy hoặc trình duyệt là phải luyện lại từ đầu."
-    : "Trình duyệt đang chặn bộ nhớ của trang này, tải lại trang là mất tiến độ.";
+  el.textContent = idbOk ? "Công lực được ghi vào bộ nhớ IndexedDB của trình duyệt này. Đổi máy hoặc trình duyệt là phải luyện lại từ đầu."
+    : "Trình duyệt đang chặn bộ nhớ IndexedDB của trang này, tải lại trang là mất tiến độ.";
 }
-function queueRemote(){ if (!remote) return; remoteDirty = true; clearTimeout(remoteTimer); remoteTimer = setTimeout(flushRemote, 800); }
-async function flushRemote(){
-  if (!remote || remoteBusy || !remoteDirty) return;
-  remoteBusy = true; remoteDirty = false;
-  try { await remote.set({state: JSON.stringify(S), updatedAt: S.updatedAt || Date.now()}); }
-  catch(e){
-    if (e && e.code === "unavailable"){ remoteDirty = true; setTimeout(flushRemote, 1500 + Math.random()*1000); }
-    else if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted" || e.code === "capability_disabled" || e.code === "capability_removed")){ remote = null; storeNote(); }
-  }
-  remoteBusy = false;
-  if (remoteDirty) flushRemote();
-}
-async function connectRemote(){
+/* Older versions kept progress in localStorage: move it into IndexedDB once, then drop the old copy. */
+function takeLegacy(){
   try{
-    if (!window.claude || !window.claude.use) return;
-    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-    if (!db || !user) return;
-    const uid = await user.id(); if (!uid) return;
-    if ((await user.can("data.write")) === false) return;
-    const ref = db.doc("data/users/" + uid + "/progress");
-    const snap = await ref.get();
-    remote = ref;
-    const d = snap.exists ? snap.data() : null;
-    let theirs = null;
-    try { if (d && d.state) theirs = JSON.parse(d.state); } catch(e){}
-    if (adopt(theirs)){} else if (S.updatedAt || S.testNo){ remoteDirty = true; flushRemote(); }
-    storeNote();
-  }catch(e){ remote = null; storeNote(); }
+    const raw = localStorage.getItem(KEY); if (!raw) return null;
+    const st = JSON.parse(raw);
+    return st && st.covered ? st : null;
+  }catch(e){ return null; }
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden"){ clearTimeout(remoteTimer); flushRemote(); } });
+async function boot(){
+  let stored = null;
+  try{
+    const raw = await idbGet(); idbOk = true;
+    if (raw){ try{ stored = JSON.parse(raw); }catch(e){} }
+  }catch(e){ idbOk = false; }
+  const legacy = takeLegacy();
+  if (legacy && (!stored || (legacy.updatedAt || 0) > (stored.updatedAt || 0))) stored = legacy;
+  if (stored && stored.covered) S = pauseOnLoad(Object.assign(blank(), stored));
+  if (legacy && idbOk){
+    await idbPut(JSON.stringify(S));
+    if (idbOk){ try{ localStorage.removeItem(KEY); }catch(e){} }
+  }
+  try{ if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
+  screen = S.result ? "result" : "home";
+  render();
+}
 
 function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -539,8 +511,7 @@ document.addEventListener("click", e => {
 });
 document.getElementById("home-btn").addEventListener("click", () => { closeLayer(); go("home"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLayer(); });
-render();
-connectLocal().then(connectRemote);
+boot();
 </script>
 </body>
 </html>
