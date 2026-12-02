@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cửu Dương Thần Công</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, dressed as an old martial-arts manual
+   IDEA a hand-bound bí kíp: rice paper, ink, cinnabar seals
+   PICTURE the 213-seal coverage page, each seal stamped when mastered
+   COLOUR rice paper, sumi ink, cinnabar red, jade, faded gold
+   TYPE Playfair Display (chapter heads) + Noto Serif (text), Ma Shan Zheng for Hán seals
+   LAYOUT unchanged: text left, seal page right; phone stacks with sticky bar */
+:root{
+  --bg:#E9DDC1; --surface:#F4EBD5; --ink:#211A12; --muted:#6B5B45; --line:#C9B48D;
+  --amber:#A8261B; --amber-soft:#EBCDB8; --on-amber:#F7EEDC;
+  --ok:#3D6B50; --ok-soft:#D6E0CB; --bad:#A8261B; --bad-soft:#F0D2C3;
+  --cell:#DCCBA6; --sel:#211A12; --on-sel:#F4EBD5; --gold:#9C7A2E;
+  --shadow:0 1px 0 rgba(60,40,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17130E; --surface:#211B14; --ink:#EADCBF; --muted:#AE9B7C; --line:#4A3D2C;
+    --amber:#D2503C; --amber-soft:#4B1F17; --on-amber:#F7EEDC;
+    --ok:#7FB08F; --ok-soft:#1F3226; --bad:#E3705B; --bad-soft:#45201A;
+    --cell:#352B1F; --sel:#EADCBF; --on-sel:#17130E; --gold:#C9A45A; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17130E; --surface:#211B14; --ink:#EADCBF; --muted:#AE9B7C; --line:#4A3D2C;
+  --amber:#D2503C; --amber-soft:#4B1F17; --on-amber:#F7EEDC;
+  --ok:#7FB08F; --ok-soft:#1F3226; --bad:#E3705B; --bad-soft:#45201A;
+  --cell:#352B1F; --sel:#EADCBF; --on-sel:#17130E; --gold:#C9A45A; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif",Georgia,serif;font-size:16px;line-height:1.65;overflow-x:clip;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.han{font-family:"Ma Shan Zheng","Noto Serif",serif;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.page{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:5px;margin:8px 6px 32px;padding:4px clamp(16px,3.5vw,40px) 8px;background:color-mix(in srgb,var(--surface) 55%,transparent);position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-weight:700;font-size:20px;letter-spacing:.01em;background:none;border:0;padding:0}
+.brand-mark{width:40px;height:40px;border-radius:4px;background:var(--amber);color:var(--on-amber);display:grid;grid-template-columns:1fr 1fr;place-items:center;font-family:"Ma Shan Zheng",serif;font-size:17px;line-height:1;padding:3px;box-shadow:inset 0 0 0 2px var(--amber),inset 0 0 0 3px var(--on-amber);transform:rotate(-3deg)}
+.top-right{display:flex;gap:8px;align-items:center}
+
+.switch{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 14px 8px 8px;font-size:15px}
+.switch .knob{width:38px;height:22px;border-radius:999px;background:var(--cell);position:relative;transition:background .15s;border:1px solid var(--line)}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.switch[aria-checked="true"] .knob{background:var(--ink)}
+.switch[aria-checked="true"] .knob::after{transform:translateX(16px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:3px;padding:13px 24px;font-family:"Playfair Display",serif;font-weight:700;font-size:17px;min-height:48px;letter-spacing:.01em}
+.btn-primary{background:var(--amber);color:var(--on-amber);box-shadow:inset 0 0 0 2px var(--amber),inset 0 0 0 3px color-mix(in srgb,var(--on-amber) 55%,transparent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border:1px solid var(--ink)}
+.btn-ghost:hover{background:var(--surface)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.link-btn{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+
+.home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;padding:8px 0 40px;align-items:start}
+.hero{display:flex;gap:20px}
+.vert{writing-mode:vertical-rl;font-family:"Ma Shan Zheng",serif;font-size:44px;line-height:1;color:var(--amber);letter-spacing:.08em;padding-top:6px;flex:none}
+.home h1{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px;font-weight:800}
+.home .lede{color:var(--muted);max-width:46ch;margin:0 0 28px}
+.count{font-variant-numeric:tabular-nums}
+.mapcard{background:var(--surface);border:1px solid var(--line);padding:22px 22px 18px;position:relative;box-shadow:var(--shadow)}
+.mapcard::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.maphead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;position:relative}
+.maphead strong{font-family:"Playfair Display",serif;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.maphead span{color:var(--muted);font-size:15px}
+.pool{margin-top:14px;position:relative}
+.pool-label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:3px}
+.grid i{display:block;aspect-ratio:1;border-radius:1px;background:var(--cell)}
+.grid i.on{background:var(--amber)}
+.grid i.cur{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px;color:var(--muted);position:relative}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:6px;vertical-align:-1px}
+.status{border-left:3px double var(--amber);border-left-width:6px;padding:4px 0 4px 16px;margin:0 0 28px}
+.status p{margin:0}
+.status .s1{font-family:"Playfair Display",serif;font-weight:700;font-size:20px}
+.status .s2{color:var(--muted);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rules{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:15px;max-width:52ch}
+.rules li{padding-left:24px;position:relative}
+.rules li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;background:var(--amber);transform:rotate(45deg)}
+
+.testlayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:36px;padding:0 0 40px;align-items:start}
+.testhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 18px}
+.testhead h2{margin:0;font-family:"Playfair Display",serif;font-size:30px}
+.testhead span{color:var(--muted);font-size:15px}
+.q{background:transparent;border:0;border-bottom:1px solid var(--line);padding:22px 0 26px;margin:0;scroll-margin-top:16px}
+.q-meta{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.q-no{font-family:"Playfair Display",serif;font-weight:800;color:var(--amber);font-size:18px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:2px;padding:0 7px;font-size:13px}
+.tag.e{color:var(--ok);background:none}
+.tag.h{color:var(--gold);background:none}
+.q-text{font-weight:600;font-size:17.5px;margin:0 0 14px;max-width:68ch}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:11px 14px;min-height:48px}
+.opt:hover{border-color:var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border:1px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:14px;font-weight:700;margin-top:-1px}
+.opt[aria-checked="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt[aria-checked="true"] .k{border-color:var(--amber);background:var(--amber);color:var(--on-amber)}
+.side{position:sticky;top:16px;display:grid;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:16px;position:relative}
+.panel h3{margin:0 0 10px;font-size:15px;color:var(--muted);font-weight:600}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nav button{aspect-ratio:1;border:1px solid var(--line);background:transparent;border-radius:2px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
+.nav button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{font-family:"Playfair Display",serif;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.timer.low{color:var(--bad)}
+.timer.off{font-family:"Noto Serif",serif;font-size:16px;font-weight:600;color:var(--muted)}
+.bar{display:none}
+
+.result{padding:0 0 40px}
+.score{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:4px 0 8px}
+.score .big{font-family:"Playfair Display",serif;font-size:clamp(76px,14vw,136px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.score .big small{font-size:.38em;color:var(--muted)}
+.seal{width:104px;height:104px;border:3px solid var(--amber);color:var(--amber);border-radius:6px;display:grid;place-items:center;text-align:center;font-family:"Ma Shan Zheng",serif;font-size:30px;line-height:1.05;transform:rotate(-8deg);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 5px var(--amber);opacity:.92}
+.score.pass .seal{background:var(--amber);color:var(--on-amber);box-shadow:inset 0 0 0 4px var(--amber),inset 0 0 0 6px var(--on-amber)}
+.verdict{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;margin:18px 0 4px}
+.verdict-sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.review h3{font-family:"Playfair Display",serif;font-size:22px;margin:40px 0 4px}
+.rq{border:0;border-bottom:1px solid var(--line);padding:16px 0 16px 18px;margin:0;position:relative}
+.rq::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;background:var(--bad)}
+.rq p{margin:0 0 6px}
+.rq .qt{font-weight:600}
+.rq .mine{color:var(--bad)}
+.rq .right{color:var(--ok);font-weight:600}
+.rq .mine,.rq .right{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px}
+.rq .lbl{color:var(--muted);font-weight:400}
+body,button{font-feature-settings:"lnum" 1}
+.banner{border:1px solid var(--amber);color:var(--amber);padding:12px 16px;margin:0 0 20px;font-weight:600}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 14px}
+.foot .han{font-size:18px;color:var(--amber);margin-right:6px}
+
+.scrim{position:fixed;inset:0;background:rgba(20,12,4,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.dialog{background:var(--surface);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-7px;padding:26px;max-width:420px;width:100%}
+.dialog h3{margin:0 0 8px;font-family:"Playfair Display",serif;font-size:22px}
+.dialog p{margin:0 0 20px;color:var(--muted)}
+.dialog .actions{justify-content:flex-end}
+
+@media (max-width:860px){
+  .home{grid-template-columns:1fr;gap:28px}
+  .testlayout{grid-template-columns:1fr;padding-bottom:100px}
+  .side{display:none}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:3px double var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center}
+  .bar .info{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+  .bar .info b{font-size:15px;font-variant-numeric:tabular-nums}
+  .bar .info span{font-size:13px;color:var(--muted)}
+  .bar .t{font-family:"Playfair Display",serif;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .bar .t.low{color:var(--bad)}
+  .bar .btn{padding:12px 18px}
+  .q-text{font-size:16.5px}
+  .vert{font-size:34px}
+}
+@media (max-width:520px){
+  .page{margin:6px 2px 24px;outline-offset:3px;padding:2px 14px 8px}
+  .wrap{padding:0 8px}
+  .brand{font-size:17px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px}
+  .maphead strong{font-size:36px}
+  .seal{width:84px;height:84px;font-size:24px}
+  .vert{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .grid i.on{animation:stamp .35s ease-out both}
+  @keyframes stamp{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+  .score .seal{animation:seal .5s cubic-bezier(.2,1.4,.4,1) both .1s}
+  @keyframes seal{from{transform:rotate(-8deg) scale(2.2);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.92}}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="page">
+  <header class="top">
+    <button class="brand" id="home-btn" aria-label="Về trang đầu">
+      <span class="brand-mark" aria-hidden="true"><span>九</span><span>陽</span><span>神</span><span>功</span></span>
+      <span>Cửu Dương Thần Công</span>
+    </button>
+    <div class="top-right" id="top-right"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="foot"><span class="han" aria-hidden="true">九陽神功</span>Luyện mỗi ngày, công lực tự thành.</footer>
+</div></div>
+<div id="layer"></div>
+<script>
+const BANK = [{"id":1,"h":0,"q":"Đang ngồi nhậu, một đồng nghiệp lỡ nhắc tên dự án nội bộ trước mặt bạn bè. Bạn nên:","o":["Bỏ qua, coi như không nghe thấy","Chuyển sang nói tiếng Anh với nhau","Nhắc ngay tại bàn cho đồng nghiệp dừng lại","Lái sang chuyện khác, nhắc riêng sau"],"a":3},{"id":2,"h":0,"q":"Bạn cần đăng nhập bằng passkey trên một máy tính lạ chưa đăng nhập tài khoản Apple/Google. Cách nào sau đây đúng?","o":["Không thể đăng nhập được","Đăng nhập iCloud trên máy lạ để đồng bộ passkey","Copy private key từ điện thoại sang máy tính","Quét mã QR bằng điện thoại có passkey (hybrid)"],"a":3},{"id":3,"h":0,"q":"Mẹ bạn gửi một link qua tin nhắn. Theo policy công ty, đánh giá nào đúng?","o":["Được bấm, kể cả khi link trông lạ","Chỉ được bấm khi đã hỏi ý kiến cấp trên","Bấm vào là vi phạm policy","Được bấm nếu thấy link không có gì bất thường"],"a":3},{"id":4,"h":0,"q":"Thiết bị nào mặc định không được phép dùng theo cty quy định?","o":["Thiết bị quay lén","Điện thoại công ty cấp","Laptop công ty cấp"],"a":0},{"id":5,"h":0,"q":"Một email có logo công ty, gửi từ \"it-support@c0mpany.com\", yêu cầu bạn đăng nhập để gia hạn mật khẩu. Điều đáng nghi nhất là:","o":["Email ký tên phòng IT nhưng không ghi tên người gửi","Tên miền gửi bị thay chữ \"o\" bằng số \"0\"","Email có logo và màu sắc giống hệt của công ty","Email được gửi vào sáng sớm trước giờ làm việc"],"a":1},{"id":6,"h":0,"q":"iOS phải được cập nhật khi nào?","o":["Hàng tháng, vào một ngày cố định","Ngay khi có bản cập nhật mới","Đợi vài tuần cho bản cập nhật ổn định rồi mới cài","Khi máy bắt đầu chạy chậm hoặc lỗi nhiều"],"a":1},{"id":7,"h":0,"q":"Thông tin passport ai có quyền hỏi, theo policy cty?","o":["HR","CPL","PO","Leader"],"a":1},{"id":8,"h":0,"q":"Vì sao không nên đặt mật khẩu app chat trùng với mật khẩu mở iPhone?","o":["Vì ai biết mật khẩu mở máy sẽ mở luôn app chat","Vì Apple sẽ tự động khoá app chat khi phát hiện trùng","Vì iOS không cho phép đặt hai mật khẩu giống nhau","Vì mật khẩu trùng nhau sẽ làm app chat chạy chậm hơn"],"a":0},{"id":9,"h":0,"q":"Trong trường hợp một bộ phận cần phải cài Microsoft Office thì phải làm sao?","o":["Cài mỗi lần dùng, dùng xong thì gỡ ra ngay","Phải mua bản quyền full Office 365 cho bộ phận đó","Tuyệt đối không được cài, kể cả khi bộ phận cần","Phải đảm bảo file được quét virus trước khi mở"],"a":3},{"id":10,"h":0,"q":"Người ta nói cho bạn mượn tiền thì?","o":["Mất giá","Mất tiền","Mất cả bạn lẫn tiền","Mất bạn"],"a":2},{"id":11,"h":1,"q":"Trong zero trust người ta định danh thiết bị bằng HSM thì cái nào sẽ non-export:","o":["Private key","Public key","Cả hai","Không có cái nào"],"a":0},{"id":12,"h":1,"q":"Deployment có 3 replicas nhưng cả 3 pod nằm trên cùng một node. Node đó chết thì:","o":["K8s chuyển pod sang node khác ngay lập tức, không gián đoạn","Không sao vì có 3 replicas dự phòng cho nhau","Chỉ 1 pod bị ảnh hưởng, 2 pod còn lại vẫn nhận traffic","Service ngừng hẳn cho tới khi pod được dựng lại ở node khác"],"a":3},{"id":13,"h":1,"q":"Khi dùng YubiKey, OSH-CA ký chứng chỉ bằng khoá ở PIV slot nào?","o":["9c","9a","9d","9e"],"a":0},{"id":14,"h":1,"q":"Với cấu hình mặc định của Gateway ([cert] ttl), chứng chỉ SSH do OSH cấp có hiệu lực bao lâu?","o":["24 giờ","8 giờ","5 phút","1 giờ"],"a":2},{"id":15,"h":1,"q":"Để chống hack session thì dùng gì để triệt để:","o":["User-Agent binding, IP-Binding, re-authen","VPN whitelist IP, mật khẩu mạnh, user-agent binding","SSO login, mật khẩu mạnh, yubikey","IP-binding, Device security key, authen, re-authen"],"a":3},{"id":16,"h":1,"q":"Backend đã kiểm tra magic bytes (đầu file đúng chữ ký GIF/PNG) nhưng vẫn bị kẻ gian upload webshell. Nguyên nhân hợp lý nhất là:","o":["Magic bytes chỉ đáng tin với file PDF, không dùng được cho ảnh","File polyglot, và thư mục upload cho phép thực thi code","Server không dùng HTTPS nên file bị tráo trên đường truyền","Kẻ gian đã sửa magic bytes trong database lưu thông tin file"],"a":1},{"id":17,"h":1,"q":"Code public có chứa IP nội bộ dạng 10.0.12.5 và tên máy chủ db-prod-01.internal. Dev cho rằng \"IP nội bộ không truy cập từ internet được nên không sao\". Đánh giá nào đúng?","o":["Đúng, miễn là công ty có tường lửa chặn từ ngoài vào","Đúng, IP nội bộ không có giá trị gì với kẻ gian bên ngoài","Sai, vì kẻ gian có thể ping thẳng IP 10.x.x.x từ internet","Sai, giúp kẻ gian vẽ sơ đồ mạng, dùng khi khai thác SSRF"],"a":3},{"id":18,"h":1,"q":"Load test một service: RAM tăng đều theo thời gian và không giảm xuống sau khi hết tải. Nên làm gì?","o":["Đây là dấu hiệu memory leak, phải tìm và sửa trước khi deploy","Bỏ qua vì garbage collector sẽ tự dọn","Đưa lên K8s, đặt memory limit cao để không bị OOMKilled","Đặt cronjob restart pod mỗi đêm"],"a":0},{"id":19,"h":1,"q":"Dev đã escape HTML (\u003c, >, \", ') đầy đủ, nhưng vẫn bị XSS khi chèn dữ liệu vào đoạn: \u003cinput value=USER_INPUT>. Nguyên nhân là gì?","o":["Hàm escape bị lỗi, cần thay bằng thư viện khác","Thiếu HTTPS nên trình duyệt không áp dụng escape","Trình duyệt tự decode lại các ký tự đã escape trong thẻ input","Thiếu dấu nháy quanh giá trị thuộc tính"],"a":3},{"id":20,"h":1,"q":"Ứng dụng crash ngay khi khởi động do sai biến môi trường cấu hình. K8s sẽ:","o":["Tự sửa biến môi trường theo giá trị mặc định trong image","Bỏ qua lỗi khởi động và vẫn đưa pod vào nhận traffic","Tự rollback về cấu hình của lần deploy trước trong mọi trường hợp","Restart liên tục (CrashLoopBackOff) cho đến khi sửa cấu hình"],"a":3},{"id":21,"h":1,"q":"Cách làm đúng khi dùng Yubikey cho tài khoản quan trọng là:","o":["Dùng chung 1 key cho cả nhóm để không ai bị khoá ngoài","Đăng ký ít nhất 2 key, 1 key dự phòng cất riêng","Sao lưu private key trong Yubikey ra USB đã mã hoá","Chỉ đăng ký 1 key và đặt mã PIN thật dài cho key đó"],"a":1},{"id":22,"h":1,"q":"Kẻ gian chiếm được web server đang host OSH Web Admin. Họ làm được gì?","o":["Tạo rule mới để cấp quyền SSH cho chính họ","Không làm được gì vì Web Admin không có dữ liệu","Đọc được những gì admin xem trên console","Lấy được private key của CA từ web server"],"a":2},{"id":23,"h":1,"q":"Thuật toán nào sau đây dùng để trao đổi khoá / xác thực khoá trong SSH?","o":["MD5, SHA1","Base64, Hex","AES256, ChaCha20","X25519, RSA"],"a":3},{"id":24,"h":1,"q":"Private key của passkey đồng bộ (iCloud Keychain, Google Password Manager) nằm ở đâu?","o":["Trên server của website, được mã hoá bằng mật khẩu của bạn","Trong cookie của trình duyệt, có hạn sử dụng","Trong trình quản lý mật khẩu, đồng bộ qua cloud","Trong chip Secure Enclave, không bao giờ rời khỏi máy"],"a":2},{"id":25,"h":1,"q":"Người dùng upload file .html, file được phục vụ trên domain chính với Content-Type: text/html. Điều gì có thể xảy ra?","o":["Server bị lỗi khi đọc file HTML có kích thước lớn","Stored XSS: script trong file chạy dưới domain chính","Chỉ tốn dung lượng lưu trữ và băng thông của server","Không sao vì file HTML chỉ chứa văn bản và định dạng"],"a":1},{"id":26,"h":1,"q":"Lỗ hổng zero day là gì?","o":["Lỗ hổng chỉ tồn tại 24 giờ rồi tự hết","Lỗi xảy ra khi đồng hồ hệ thống bị reset về ngày 0","Lỗ hổng bị khai thác ngay trong ngày đầu tiên phần mềm phát hành","Lỗ hổng chưa có bản vá, nhà phát triển chưa biết hoặc chưa kịp sửa"],"a":3},{"id":27,"h":1,"q":"File config.json chứa mật khẩu đã được commit từ trước, nay dev thêm config.json vào .gitignore. Kết quả là:","o":["Người khác clone repo về sẽ không thấy file đó nữa","File tự động bị xoá khỏi repo và khỏi toàn bộ lịch sử","File vẫn được track và vẫn nằm trong lịch sử git","File được git mã hoá lại trong repo từ lần commit sau"],"a":2},{"id":28,"h":1,"q":"Code lưu file: path = \"uploads/\" + file.originalname. Rủi ro lớn nhất là gì?","o":["Tên file tiếng Việt có dấu bị lỗi font khi lưu trên Linux","Path traversal: tên file chứa ../ ghi ra ngoài thư mục","Tên file quá dài làm chậm hệ thống lưu trữ","File trùng tên ghi đè lên nhau, người dùng mất file cũ"],"a":1},{"id":29,"h":1,"q":"Server đã cài OSH. Vì sao vẫn phải rà soát ~/.ssh/authorized_keys trên server?","o":["OSH ghi đè authorized_keys mỗi lần cấp chứng chỉ mới","OSH yêu cầu authorized_keys phải trống mới cấp chứng chỉ","Script không đụng authorized_keys, key tĩnh cũ vẫn vào được","Chứng chỉ OSH được lưu vào authorized_keys, cần dọn định kỳ"],"a":2},{"id":30,"h":1,"q":"Lệnh osh root@10.0.0.5 trả về 403 (không kèm thông báo host key). Nguyên nhân có thể là:","o":["Server đích chưa mở cổng 22 cho client","Máy của dev chưa enroll vào gateway đang dùng","Chứng chỉ cũ đã hết hạn sau 5 phút","Máy chưa được duyệt hoặc user không khớp rule"],"a":3},{"id":31,"h":0,"q":"Nếu như văn phòng được kiểm soát chặt chẽ an ninh thì dùng máy HĐH nào sẽ kiểm soát bảo mật:","o":["Windows","macOS","Android"],"a":0},{"id":32,"h":0,"q":"App lạ xin quyền \"Truy cập thông báo\" (Notification access). Rủi ro cụ thể nhất là:","o":["Chỉ hiện thêm quảng cáo, không đọc được dữ liệu gì","Điều khiển được toàn bộ máy và tự root máy","Xoá được dữ liệu của các app khác trong máy","Đọc được mọi thông báo, kể cả mã OTP"],"a":3},{"id":33,"h":0,"q":"Nhận định nào ĐÚNG về iPhone?","o":["An toàn hơn chủ yếu vì ít người dùng nên hacker bỏ qua","Vẫn có thể bị khai thác, nhưng được cập nhật đồng loạt","An toàn hơn vì app viết bằng Swift khó khai thác hơn Java","Không thể bị hack nếu chưa jailbreak và không cài app lạ"],"a":1},{"id":34,"h":0,"q":"Người gọi xưng là công an, nói bạn liên quan đến một vụ án và yêu cầu cài ứng dụng để \"làm việc online\". Bạn nên:","o":["Không cài, ngắt liên lạc và báo cho cấp trên qua Viptalk","Yêu cầu họ gửi giấy triệu tập qua Zalo","Cài ứng dụng để hợp tác với cơ quan chức năng","Cung cấp thông tin cá nhân để chứng minh mình vô tội"],"a":0},{"id":35,"h":0,"q":"Bạn đăng ảnh bàn làm việc lên Facebook ở chế độ \"Chỉ mình tôi\" để lưu kỷ niệm. Đánh giá nào đúng?","o":["Không sao nếu ảnh không có tên công ty","Không sao","Không nên","Không sao nếu tài khoản đã bật xác thực 2 lớp"],"a":2},{"id":36,"h":0,"q":"Khi đồng nghiệp mượn stk ngân hàng để nhận tiền giúp thì sao?","o":["Cho nhưng nhắc nhẹ policy cty","Cho","Không cho, nhắc nhẹ policy cty","Không cho"],"a":2},{"id":37,"h":0,"q":"Bạn vô hiệu hoá (deactivate) Facebook chính chủ thay vì xoá. Đánh giá nào đúng?","o":["Đáp ứng nếu đã đổi tên tài khoản trước khi vô hiệu hoá","Chưa đáp ứng policy","Đáp ứng nếu để vô hiệu hoá quá 30 ngày","Đã đáp ứng policy"],"a":1},{"id":38,"h":0,"q":"Vì sao passkey và security key chống được phishing?","o":["Vì website gửi kèm mã OTP xác nhận cho mỗi lần đăng nhập","Vì kết nối đăng nhập luôn được đi qua VPN mã hoá","Vì chữ ký gắn với tên miền thật của website","Vì mật khẩu sinh ra rất dài và đổi liên tục"],"a":2},{"id":39,"h":0,"q":"Ảnh đại diện nào an toàn nhất cho Facebook ảo?","o":["Ảnh minh hoạ không liên quan đến bạn","Ảnh thú cưng của bạn","Ảnh chụp lưng của bạn ở nơi đông người","Ảnh phong cảnh chụp từ ban công nhà bạn"],"a":0},{"id":40,"h":0,"q":"Bài đăng nào sau đây ít có nguy cơ làm lộ nơi ở, nơi làm việc nhất?","o":["Ảnh hoàng hôn nhìn từ cửa sổ phòng làm việc của bạn","Ảnh đồ ăn vừa giao tới, hộp còn dán phiếu giao hàng","Story check-in phòng gym quen vào mỗi buổi sáng","Ảnh phong cảnh chụp khi du lịch, đăng sau khi về"],"a":3},{"id":41,"h":1,"q":"Load test: tăng tải gấp đôi nhưng throughput không tăng, độ trễ tăng vọt, CPU chỉ ở mức 30%. Kết luận đúng là:","o":["Cần tăng CPU limit lên gấp đôi để xử lý được nhiều hơn","Cần thêm pod vì service đã quá tải, HPA chưa kịp scale","Công cụ load test bị lỗi vì kết quả không hợp lý, nên đổi công cụ","Nghẽn ở chỗ khác (DB, lock, pool, I/O); thêm pod không giúp"],"a":3},{"id":42,"h":1,"q":"Server tự giải nén file .zip người dùng upload. Hai rủi ro cần xử lý là:","o":["File zip có đặt mật khẩu và file zip dung lượng quá nhỏ","Zip Slip (entry chứa ../) và zip bomb","Zip bị lỗi CRC và tên file bên trong có dấu cách","Không có rủi ro nếu đã quét virus file zip trước khi giải nén"],"a":1},{"id":43,"h":1,"q":"Service chạy riêng lẻ có 1% request bị lỗi. Đưa lên K8s chạy 10 replicas với lượng traffic gấp 10 lần thì:","o":["Lỗi chỉ dồn vào 1 pod nên các pod còn lại không ảnh hưởng","Tỷ lệ lỗi giữ nguyên, số request lỗi tăng theo traffic","Hết lỗi vì K8s tự retry các request bị lỗi","Tỷ lệ lỗi giảm còn 0.1% vì tải được chia cho 10 pod"],"a":1},{"id":44,"h":1,"q":"Bản ghi phiên SSH (session recording) của OSH được lưu ở đâu?","o":["Trên server đích, trong /var/log/auth.log","Trên máy client, trong ~/.osh/sessions/","Trên iPhone của người duyệt","Trên Gateway, trong /var/lib/pam-zta/"],"a":1},{"id":45,"h":1,"q":"Backend kiểm tra file upload là ảnh bằng header Content-Type: image/png trong request. Vì sao cách này không an toàn?","o":["Vì Content-Type bị mã hoá khi đi qua HTTPS","Vì Content-Type do client gửi lên, kẻ gian sửa được tuỳ ý","Vì Content-Type chỉ đúng với file PNG, không đúng với JPG","Vì trình duyệt không gửi Content-Type khi upload"],"a":1},{"id":46,"h":1,"q":"Dev viết filter xoá chuỗi \"\u003cscript>\" khỏi input để chống XSS. Đánh giá nào đúng?","o":["Không đủ, nhưng chỉ vì thiếu filter \"\u003c/script>\"","Đủ an toàn nếu filter không phân biệt hoa thường","Không đủ, payload như \u003cimg src=x onerror=...> vẫn chạy được","Đủ an toàn vì XSS luôn cần thẻ \u003cscript>"],"a":2},{"id":47,"h":1,"q":"Dev lỡ commit API key lên repo public, 5 phút sau phát hiện và xoá bằng một commit mới. Việc cần làm tiếp theo là:","o":["Chuyển repo sang private ngay để không ai xem được nữa","Thu hồi/đổi key ngay, sau đó mới dọn lịch sử git","Force push xoá commit cũ là đủ, key không còn trong repo","Không cần làm gì thêm vì key đã bị xoá khỏi code"],"a":1},{"id":48,"h":1,"q":"Phương thức xác thực nào phù hợp nhất cho tài khoản của công ty?","o":["OTP qua SMS","Security key phần cứng (YubiKey)","Passkey","Mật khẩu mạnh lưu trong Notes"],"a":1},{"id":49,"h":1,"q":"Liveness probe gọi endpoint /health có kiểm tra kết nối database. Database gặp sự cố 1 phút. Điều gì xảy ra?","o":["Chỉ pod gọi probe đầu tiên bị restart, các pod khác vẫn chạy","K8s tự chuyển các pod sang kết nối database dự phòng","Mọi pod bị restart cùng lúc, sự cố DB lan ra toàn hệ thống","Không ảnh hưởng gì vì probe chỉ dùng để theo dõi tình trạng"],"a":2},{"id":50,"h":1,"q":"API chậm vì database quá tải. HPA tự scale từ 3 lên 20 pod dựa trên CPU. Điều gì xảy ra?","o":["Database càng quá tải vì số kết nối tăng theo số pod","Database tự động scale theo số pod nên không ảnh hưởng","API nhanh hơn vì có nhiều pod xử lý request song song hơn","K8s tự cache kết quả truy vấn nên database được giảm tải"],"a":0},{"id":51,"h":1,"q":"Thuật toán mã hoá nào sau đây là mã hoá bất đối xứng?","o":["SHA256, HMAC","X25519, RSA","AES256, ChaCha20","MD5, SHA256"],"a":1},{"id":52,"h":1,"q":"Thư viện được publish lên npm public. File .env đã có trong .gitignore, và dev vừa thêm file .npmignore để loại thư mục test. Rủi ro là gì?","o":["Có .npmignore thì npm bỏ qua .gitignore, .env có thể bị đóng gói","Chỉ rủi ro nếu package được publish ở chế độ public","Không rủi ro vì .env đã có trong .gitignore từ trước","Không rủi ro vì npm tự động loại bỏ mọi file .env khi publish"],"a":0},{"id":53,"h":1,"q":"Hệ thống có 2 OSH-CA, server đích tin cả 2 public key. Gateway dùng 2 CA thế nào?","o":["Chia đều request cho 2 CA để cân bằng tải ký chứng chỉ","Dùng CA nào có YubiKey được cắm gần nhất","Dùng 1 CA, chỉ đổi sang CA kia khi CA đầu lỗi","Mỗi chứng chỉ cần cả 2 CA cùng ký"],"a":2},{"id":54,"h":1,"q":"Nơi lưu khoá CA nào KHÔNG nên dùng cho môi trường production?","o":["AWS KMS","Key file","YubiKey PIV","AWS CloudHSM"],"a":1},{"id":55,"h":1,"q":"Vì sao Yubikey (FIDO2/WebAuthn) chống phishing tốt hơn mã OTP qua SMS?","o":["Vì mã do Yubikey tạo dài hơn và đổi nhanh hơn mã SMS","Vì Yubikey mã hoá tin nhắn SMS trước khi gửi đến máy","Vì chữ ký gắn với tên miền, trang giả không dùng được","Vì Yubikey không cần kết nối mạng nên hacker không chặn được"],"a":2},{"id":56,"h":1,"q":"Web React/Next.js dùng biến NEXT_PUBLIC_PAYMENT_SECRET (hoặc VITE_, REACT_APP_) để chứa secret key thanh toán. Vấn đề là gì?","o":["Không sao vì đây là biến môi trường, không nằm trong mã nguồn","Chỉ lộ khi chạy chế độ development, bản build production thì không","Chỉ lộ nếu website không dùng HTTPS","Biến này bị nhúng vào file JS, trình duyệt ai cũng đọc được"],"a":3},{"id":57,"h":1,"q":"Dev đã force push xoá hẳn commit chứa mật khẩu khỏi lịch sử git. Vì sao vẫn chưa an toàn?","o":["Bot đã quét trong vài giây; bản clone, fork và commit cũ vẫn còn","Vì force push không có tác dụng trên GitHub, chỉ có trên GitLab","Vì phải xoá thêm file .gitignore thì lịch sử mới sạch hẳn","Vì force push chỉ xoá trên máy local, không xoá trên server"],"a":0},{"id":58,"h":0,"q":"iPhone hết pin, Hùng mượn điện thoại Samsung của vợ để đăng nhập Viptalk trả lời tin nhắn gấp. Đánh giá nào đúng?","o":["Chỉ vi phạm nếu lưu mật khẩu trên máy của vợ","Không vi phạm nếu đăng xuất ngay sau khi dùng","Vi phạm policy","Không vi phạm vì chỉ dùng một lần trong tình huống gấp"],"a":2},{"id":59,"h":0,"q":"Đồng nghiệp gửi link TestFlight qua Viptalk, nói IT yêu cầu cài bản thử nghiệm của app nội bộ. Bạn nên:","o":["Cài thử trước, thấy bất thường thì gỡ ra ngay","Cài ngay theo yêu cầu của đồng nghiệp","Confirm thêm một người trên Viptalk rồi mới cài","Từ chối, không cài bất kỳ bản thử nghiệm nào"],"a":2},{"id":60,"h":0,"q":"Vì sao root máy làm tăng rủi ro bảo mật?","o":["Root mở sẵn một cổng kết nối để hacker điều khiển máy từ xa qua internet","Root tự động tắt toàn bộ mã hoá dữ liệu đang có trên máy","App độc hại được cấp quyền root có thể vượt sandbox, đọc dữ liệu của mọi app khác","Root khiến hãng khoá máy và ngừng gửi mọi bản cập nhật"],"a":2},{"id":61,"h":0,"q":"Người gọi xưng là bộ phận IT công ty, nhờ bạn cài phần mềm điều khiển từ xa (AnyDesk, TeamViewer) để \"sửa lỗi\". Bạn nên:","o":["Cho họ mật khẩu máy thay vì cài phần mềm","Từ chối và nhắn xác minh với IT qua Viptalk","Cài ngay vì IT cần hỗ trợ","Cài nhưng tắt đi sau khi sửa xong"],"a":1},{"id":62,"h":0,"q":"Mật khẩu khẩn cấp (durex password) là gì?","o":["Mật khẩu dự phòng để đăng nhập khi quên passcode","Nhập vào ô mở app/login thì app tự logout tài khoản","Nhập vào ô mở app/login thì app reset toàn bộ dữ liệu","Mật khẩu để thoát app nhanh khi có người lạ đến gần"],"a":2},{"id":63,"h":0,"q":"Gia đình bạn quen liên lạc với nhau qua Zalo. Cách làm nào đúng policy?","o":["Chỉ dùng Zalo trên iPad ở nhà, không cài trên điện thoại","Dùng Zalo bản web khi cần, xong thì đăng xuất","Dùng Zalo nhưng chỉ gọi thoại, không nhắn tin","Không dùng Zalo, liên lạc với gia đình qua kênh khác"],"a":3},{"id":64,"h":0,"q":"Khi nói về phần mềm chat, vì sao cần phải bảo vệ dữ liệu của cả bản thân và cả bạn/đối tác trong danh bạ?","o":["Vì cơ chế lây lan của virus có thể lây từ người này qua người kia.","Vì dữ liệu chat là cả 2 bên đầu thấy"],"a":1},{"id":65,"h":0,"q":"Để không hardcode secret của dịch vụ bên thứ 3 trong app, dev cho app gọi API của server để lấy secret khi khởi động, kết nối có bật certificate pinning. Đánh giá nào đúng?","o":["Chỉ lộ nếu người dùng kết nối qua wifi công cộng","An toàn vì certificate pinning chặn được mọi hình thức nghe lén","Vẫn lộ; secret phải ở backend, backend gọi bên thứ 3","An toàn vì secret không còn nằm trong mã nguồn của app"],"a":2},{"id":66,"h":1,"q":"SPA lưu access token trong localStorage. Nếu trang có lỗ hổng XSS thì:","o":["Token an toàn vì localStorage được trình duyệt mã hoá sẵn","Chỉ bị lộ nếu người dùng quên đăng xuất khỏi trang","Không ảnh hưởng vì token có chữ ký số, kẻ gian không sửa được","Script đọc và gửi token ra ngoài để dùng đến khi hết hạn"],"a":3},{"id":67,"h":1,"q":"App mobile chứa API secret đã được obfuscate (làm rối code) kỹ. Đánh giá nào đúng?","o":["Vẫn lấy ra được; secret thật phải nằm ở backend","An toàn vì code đã làm rối thì không ai dịch ngược được","An toàn trên iOS vì app được mã hoá, chỉ rủi ro trên Android","An toàn nếu app chỉ được phát hành qua App Store và Google Play"],"a":0},{"id":68,"h":1,"q":"Device binding (Device bound) là dùng công nghệ nào sau đây:","o":["Login passkeys","Whitelist VPN IP","Hardware-bound key","Login Security key"],"a":2},{"id":69,"h":1,"q":"Website đặt CSP: script-src 'self' 'unsafe-inline'. Đánh giá nào đúng?","o":["Chỉ chặn được Stored XSS, không chặn được Reflected XSS","Chống XSS rất tốt vì chỉ cho phép script từ chính domain","'unsafe-inline' làm CSP gần như mất tác dụng chống XSS","Cần thêm 'unsafe-eval' để chặn được các script chạy động"],"a":2},{"id":70,"h":1,"q":"Ràng buộc khoá vào thiết bị (device binding) cho mTLS, DPoP, DBSC thường dùng công nghệ nào?","o":["Secure Enclave / TPM / StrongBox","Whitelist IP công ty qua VPN riêng","Mật khẩu mạnh kết hợp OTP qua SMS","Passkey đồng bộ qua iCloud Keychain"],"a":0},{"id":71,"h":1,"q":"Phiên bản nào nên dùng hiện nay?","o":["SSL 2.0","TLS 1.0","SSL 3.0","TLS 1.3"],"a":3},{"id":72,"h":1,"q":"Không khai báo resources requests/limits cho container. Hệ quả là:","o":["Container dùng được tài nguyên không giới hạn nên chạy nhanh hơn","Scheduler xếp pod thiếu cơ sở, pod tranh tài nguyên và dễ bị evict","K8s tự tính toán và gán mức tài nguyên tối ưu cho từng pod","Không ảnh hưởng gì trong production nếu node đủ mạnh"],"a":1},{"id":73,"h":1,"q":"Project dùng React, mọi dữ liệu đều render bằng {value} trong JSX. Trường hợp nào sau đây VẪN có thể bị XSS?","o":["Render {user.name} trong thẻ \u003cdiv> khi tên có ký tự \u003cscript>","\u003ca href={user.website}> với link do người dùng nhập","Render {product.price} trong \u003cspan> khi giá lấy từ API ngoài","Render {comment.content} chứa thẻ HTML trong thẻ \u003cp>"],"a":1},{"id":74,"h":1,"q":"Client upload thẳng lên S3 bằng presigned URL. Cách làm nào đúng?","o":["Cho bucket public-write để khỏi phải tạo presigned URL","Cấp presigned URL không hết hạn để client upload lại khi lỗi","Tin thông tin kích thước, loại file client báo về sau khi upload","Đặt điều kiện trong policy và kiểm tra lại file sau khi upload"],"a":3},{"id":75,"h":1,"q":"Vì sao phải cần CA?","o":["Để người dùng khỏi phải đăng nhập nhiều lần","Chống tấn công Man-in-the-middle","Để dữ liệu được mã hoá nhanh hơn khi truyền","Để hai bên khỏi phải trao đổi key với nhau"],"a":1},{"id":76,"h":1,"q":"Máy chạy OSH-CA (khoá trên YubiKey) khởi động lại sau khi mất điện. Điều gì xảy ra?","o":["CA tự chuyển sang dùng key file dự phòng","Gateway tự ký chứng chỉ thay cho CA","CA chưa ký được cho tới khi nhập lại PIN YubiKey","CA tự đọc PIN đã lưu trong file cấu hình và ký tiếp"],"a":2},{"id":77,"h":1,"q":"Biểu tượng ổ khoá trên trình duyệt nghĩa là gì?","o":["Website đã được chính phủ kiểm duyệt","Kết nối được mã hoá tới đúng tên miền đó","Máy bạn không bị virus","Website an toàn, không lừa đảo"],"a":1},{"id":78,"h":1,"q":"Phần mềm gián điệp Pegasus tấn công qua:","o":["One click","Zero click","Phishing","Zero touch"],"a":1},{"id":79,"h":1,"q":"Dữ liệu Face ID/Touch ID được lưu ở đâu?","o":["Trên server Apple để đồng bộ giữa các máy","Trong Secure Enclave trên thiết bị","Trên iCloud, được mã hoá đầu-cuối","Trong Keychain, cùng với mật khẩu đã lưu"],"a":1},{"id":80,"h":1,"q":"Để phục vụ file người dùng upload an toàn hơn, nên kết hợp:","o":["Cho phép mọi Content-Type để tương thích nhiều trình duyệt","Content-Disposition: attachment, nosniff và domain riêng","Giữ tên file gốc và đúng Content-Type người dùng gửi lên","Bật gzip, cache 1 năm và CDN để giảm tải cho server"],"a":1},{"id":81,"h":0,"q":"Khi bị kẻ lừa đảo chiếm đoạt tài sản dù lớn hay nhỏ thì phải:","o":["Báo công ty để được hỗ trợ bù lại những khoản tiền đã thất thoát","Báo công an để truy tìm thủ phạm, báo HR để được hướng dẫn xử lý","Tự xử lý trong im lặng để tránh ảnh hưởng uy tín bản thân","Khoản nhỏ thì báo công an, khoản lớn thì báo công ty để được đền bù"],"a":1},{"id":82,"h":0,"q":"Nguyên tắc quan trọng nhất để không bị lừa lấy thông tin qua chat/call là:","o":["Chỉ tin người có ảnh đại diện thật và tài khoản đã lâu năm","Xác minh qua Viptalk, việc nhạy cảm nhắn thêm người thứ hai confirm","Chỉ trao đổi thông tin trong giờ hành chính, qua tài khoản chính chủ","Chỉ cung cấp thông tin cho người nói chuyện lịch sự, rõ ràng"],"a":1},{"id":83,"h":0,"q":"Mã OTP nên được cung cấp cho ai?","o":["Bộ phận IT công ty khi cần hỗ trợ tài khoản","Cơ quan công an khi có yêu cầu chính thức","Nhân viên ngân hàng khi họ gọi đến xác minh","Không cho ai cả"],"a":3},{"id":84,"h":0,"q":"Private key được sinh trong Secure Enclave/TPM có đặc điểm gì?","o":["Được lưu dưới dạng mật khẩu trong Keychain","Đồng bộ qua iCloud sang các máy khác","Có thể export ra file để backup","Không lấy ra được, gắn chặt với đúng một máy"],"a":3},{"id":85,"h":0,"q":"Ứng dụng macOS an toàn hơn Windows vì sao","o":["Do macOS ít người dùng hơn","Cơ chế bảo mật Windows khác macOS"],"a":1},{"id":86,"h":0,"q":"Cách tự kiểm tra footprint Facebook của bản thân hiệu quả nhất là:","o":["Hỏi bạn bè xem còn thấy mình trên Facebook không","Tìm tên, số điện thoại, ảnh cũ như một người lạ","Kiểm tra danh sách bạn bè còn lại","Xem trang cá nhân của mình ở chế độ \"Xem với tư cách\""],"a":1},{"id":87,"h":0,"q":"Ở quán cafe, Minh kể với bạn: \"Tháng sau bên mình ra mắt app mới, sếp bắt cả team làm đến 2h sáng\", không nêu tên công ty hay tên app. Đánh giá nào đúng?","o":["Chỉ vi phạm nếu có người lạ ngồi cùng bàn","Không vi phạm","Chỉ vi phạm nếu nhắc tên app","Vi phạm policy"],"a":3},{"id":88,"h":0,"q":"Bạn chỉ đăng ký 1 YubiKey duy nhất và làm mất nó. Điều gì xảy ra?","o":["Khôi phục private key từ iCloud vì YubiKey tự sao lưu lên đó","Dùng mã PIN của YubiKey để đăng nhập thay cho key vật lý","Liên hệ Yubico để được cấp key mới có cùng private key","Mất khoá, phải dùng key dự phòng hoặc khôi phục tài khoản"],"a":3},{"id":89,"h":0,"q":"Thông tin trên Facebook có thể được tiếp cận từ","o":["Chỉ Bạn","Chỉ Bạn của bạn","Bạn và bạn của bạn"],"a":2},{"id":90,"h":1,"q":"Trong kết nối TLS, dữ liệu truyền đi được mã hoá chủ yếu bằng:","o":["Mã hoá đối xứng (AES/ChaCha20) với khoá phiên","RSA, mã hoá toàn bộ dữ liệu bằng public key của server","Hàm băm SHA256 để dữ liệu không đọc ngược được","Base64 kết hợp chứng chỉ SSL của website"],"a":0},{"id":91,"h":1,"q":"Chứng chỉ SSL của website chứa thông tin nào?","o":["Public key và private key của server để trình duyệt kiểm tra","Private key của server, được CA mã hoá lại","Khoá phiên dùng chung cho mọi người truy cập","Public key của server và tên miền, được CA ký"],"a":3},{"id":92,"h":1,"q":"Một repo private dùng nội bộ nhiều năm, nay cần public để người dùng tải về. Cách làm đúng là:","o":["Đổi sang public nhưng đặt tên repo khó tìm trên GitHub","Đổi sang public rồi chạy công cụ quét secret để xử lý sau","Tạo repo mới sạch, không mang theo lịch sử cũ","Đổi repo sang public, xoá các file nhạy cảm ở commit mới nhất"],"a":2},{"id":93,"h":1,"q":"Endpoint /api/search?q=... trả về {\"q\": \"\u003cgiá trị q>\"} với header Content-Type: text/html. Vấn đề là gì?","o":["Chỉ sai chuẩn REST, client có thể không parse được JSON","Response bị render như HTML, gây Reflected XSS","Chỉ nguy hiểm nếu API không bật HTTPS và CORS","Không sao vì đây là API trả JSON, không phải trang web"],"a":1},{"id":94,"h":1,"q":"Chữ ký số được thực hiện bởi các thuật toán nào sau đây:","o":["Ed25519 hoặc RSA, sha256, base64","Ed25519 hoặc RSA, md5, sha256, base64","Md5, Ed25519, base64","Rsa, sha256, base64, AES256"],"a":0},{"id":95,"h":1,"q":"Lộ cái gì thì sẽ bị phần mềm Pegasus hack từ xa:","o":["Cmnd, cccd, passport","Họ và tên","Email, facebook","iCloud ID, số điện thoại"],"a":3},{"id":96,"h":1,"q":"Doanh nghiệp muốn chỉ cho phép nhân viên dùng một số model security key nhất định. Tính năng nào giúp kiểm tra điều này?","o":["Sync","Discoverable credential","Attestation","Hybrid (quét QR)"],"a":2},{"id":97,"h":1,"q":"Dev được đặt làm approver trong rule cho chính server mình hay vào. Dev tự duyệt request của mình. Điều gì đúng?","o":["Gateway từ chối, không ai được tự duyệt","Được, lần duyệt được đánh dấu self-approval","Được, nhưng chứng chỉ chỉ có hiệu lực 1 phút","Phải có thêm root duyệt lại mới cấp chứng chỉ"],"a":1},{"id":98,"h":0,"q":"Trong trường hợp bạn bị lộ mật khẩu mở máy iPhone thì điều gì sẽ giúp bảo vệ những thứ còn lại trong máy?","o":["Cryptomator mã hoá file, ảnh + đặt passcode riêng cho app chat, ví","Mật khẩu iCloud, vì toàn bộ dữ liệu trong máy được iCloud mã hoá và bảo vệ riêng","Mật khẩu khẩn cấp, vì dữ liệu sẽ tự xoá khi người lạ mở máy","Yubikey, vì phải cắm key thì mới mở được máy"],"a":0},{"id":99,"h":0,"q":"Nếu bạn là người được giao nhiệm vụ lưu trữ thông tin nhân viên, thì bạn sẽ lưu như thế nào và ở đâu?","o":["Lưu ở drive công ty","Nén 7z lưu ở drive công ty","Nén 7z lưu ở drive công ty, xoá bản trên máy","Nén 7z đặt mật khẩu và lưu ở máy tính"],"a":2},{"id":100,"h":0,"q":"Nội dung chat trên Facebook, nếu hacker đọc được thì họ sẽ làm gì?","o":["Cài virus vào tài khoản để lây sang máy tính của bạn","Bắt chước giọng điệu của bạn để lừa người thân trong danh bạ","Xoá toàn bộ dữ liệu và bài viết trong tài khoản của bạn","Sửa nội dung tin nhắn cũ để làm bằng chứng giả chống lại bạn"],"a":1},{"id":101,"h":0,"q":"Khi bạn có USDT bạn cần đổi ra tiền để gửi về VN thì cách nào sau đây là tốt nhất?","o":["Đổi tiền mặt ở VN","Bán cho bạn nhận về tknh","Bán trực tiếp cho sàn","Bán P2P trên sàn"],"a":0},{"id":102,"h":0,"q":"So sánh app chat Signal và Telegram","o":["Telegram không lưu lịch sử tin nhắn trên server còn Signal thì có","Signal và Telegram đều mã hoá đầu cuối toàn bộ tin nhắn","Signal không lưu lịch sử tin nhắn trên server còn Telegram thì có","Signal và Telegram đều lưu nội dung tin nhắn trên server"],"a":2},{"id":103,"h":0,"q":"Mã hoá đầu cuối (E2EE) là:","o":["Mã hoá dữ liệu trên đường truyền","Mã hoá tại điểm đầu và điểm cuối của dữ liệu","Mã hoá dữ liệu từ phía thiết bị người dùng","Mã hoá dữ liệu từ phía server"],"a":2},{"id":104,"h":0,"q":"Giống nhau passcode và durex password (mật khẩu khẩn cấp)","o":["Đều nhập ở cửa sổ mở khoá app","Đều có độ bảo mật như nhau","Đều phải có cùng độ dài và cùng loại ký tự","Đều dùng để đăng nhập vào app"],"a":0},{"id":105,"h":0,"q":"Khi một người thân gửi cho bạn đường link website lạ thì bạn nên:","o":["Mở bằng Safari khi chắc chắn đã bật VPN, thấy bất thường thì báo cấp trên","Không mở, chuyển link cho đồng nghiệp IT kiểm tra hộ rồi mới báo cấp trên","Tuyệt đối không click, báo ngay cho cấp trên biết tình hình","Mở ngay xem là gì vì người thân gửi thì đáng tin"],"a":0},{"id":106,"h":1,"q":"Để chống SQL Injection thì:","o":["Update hệ điều hành thường xuyên","Chuyển từ query trực tiếp db qua API","Xử lý dữ liệu đầu vào triệt để","Update database thường xuyên"],"a":2},{"id":107,"h":1,"q":"App lưu session đăng nhập và file upload trên ổ đĩa local của pod. Scale lên 3 replicas thì:","o":["Chạy bình thường vì các pod trong deployment dùng chung ổ đĩa","Người dùng bị đăng xuất ngẫu nhiên, file lúc có lúc không","Chỉ chậm hơn một chút do phải đọc file trên nhiều pod","K8s tự đồng bộ session giữa các pod qua etcd"],"a":1},{"id":108,"h":1,"q":"Load test chạy 1 phút cho kết quả rất tốt. Đã đủ để đưa lên production chưa?","o":["Đủ, 1 phút với tải cao là đủ đại diện cho production","Chưa, cần soak test chạy dài để phát hiện lỗi tích luỹ","Đủ, nếu chạy lại thêm 1 lần nữa cho kết quả giống nhau","Chưa, cần chạy lại vào buổi tối khi mạng ổn định hơn"],"a":1},{"id":109,"h":1,"q":"Khi ký số một file lớn, thực tế người ta ký lên:","o":["Giá trị hash của file","Toàn bộ file gốc","File đã mã hoá AES","File đã nén"],"a":0},{"id":110,"h":1,"q":"Mỗi lần deploy, người dùng gặp lỗi 502 trong vài giây dù đã dùng rolling update. Nguyên nhân thường gặp là:","o":["Image Docker quá lớn làm pod mới khởi động chậm hơn bình thường","K8s không hỗ trợ deploy không downtime, phải dùng blue-green","Thiếu readiness probe và app không xử lý SIGTERM","Số replicas là số lẻ nên load balancer chia traffic bị lệch"],"a":2},{"id":111,"h":0,"q":"Kẻ gian đã biết họ tên, số điện thoại và nơi làm việc của bạn. Điều này có nghĩa là:","o":["Họ gần như chắc chắn là người của ngân hàng hoặc cơ quan chức năng","Không chứng minh được gì, thông tin này có thể đã bị lộ từ trước","Tài khoản ngân hàng và email của bạn đã bị hack","Nên cung cấp thêm thông tin để họ xác minh và hỗ trợ nhanh hơn"],"a":1},{"id":112,"h":0,"q":"Repo public không chứa secret nào trong code. Thông tin nào vẫn có thể làm lộ danh tính dev?","o":["Tên và email trong metadata của mỗi commit","Chỉ lộ nếu dev dùng ảnh đại diện thật","Không có gì vì code đã sạch","Chỉ lộ nếu dev ghi tên trong comment"],"a":0},{"id":113,"h":0,"q":"Dấu hiệu nào sau đây là đặc trưng nhất của một cuộc lừa đảo qua mạng?","o":["Tạo áp lực thời gian, yêu cầu làm ngay và giữ bí mật","Người gọi biết rõ họ tên và nơi làm việc của bạn","Người gọi nói giọng địa phương hoặc giọng nước ngoài","Gọi từ số điện thoại lạ, không có trong danh bạ"],"a":0},{"id":114,"h":0,"q":"Điện thoại Android giá rẻ không rõ nguồn gốc, mới nguyên hộp. Nhận định nào đúng?","o":["Có thể có mã độc cài sẵn trong firmware","Máy mới nguyên hộp, chưa cài gì nên không thể có mã độc","Reset về cài đặt gốc là xoá sạch mọi mã độc nếu có","Chỉ có rủi ro nếu máy không có sẵn Google Play"],"a":0},{"id":115,"h":0,"q":"Khi bạn bị hack tài khoản Facebook thì sẽ bị nguy cơ gì?","o":["Hacker sẽ tấn công bạn","Hacker sẽ tấn công gia đình bạn","Hacker sẽ tấn công tất cả các người thân của bạn","Tất cả các ý trên"],"a":3},{"id":116,"h":0,"q":"Nếu bắt buộc phải bẻ khoá phần mềm để dùng “lậu” bạn chọn cách nào dưới đây:","o":["Dùng key lậu","Dùng file crack"],"a":0},{"id":117,"h":0,"q":"Đồng nghiệp nhắn qua Viptalk yêu cầu một việc nhạy cảm (chuyển tiền, gửi thông tin passport, cấp quyền truy cập). Bạn nên:","o":["Hỏi lại đồng nghiệp qua Telegram để xác nhận bằng kênh khác","Nhắn thêm một người nữa trên Viptalk để confirm","Làm ngay vì Viptalk là phần mềm nội bộ, đã mã hoá an toàn","Gọi điện cho đồng nghiệp để xác nhận bằng giọng nói"],"a":1},{"id":118,"h":1,"q":"Admin restart pam-zta-gateway khi đang có request chờ duyệt trên iPhone. Điều gì xảy ra?","o":["Request tự được duyệt khi gateway chạy lại","Các chứng chỉ đã cấp trước đó bị thu hồi","Request đang chờ bị mất, phải gửi lại","Request được giữ trong database và tự hiện lại"],"a":2},{"id":119,"h":1,"q":"Load test báo lỗi \"connection pool exhausted\". Dev đề xuất tăng pool từ 20 lên 500. Đánh giá nào đúng?","o":["Đúng, nếu đặt thêm HPA để scale pod khi pool bị đầy","Sai; kiểm tra rò kết nối và tổng pool × số pod so với max DB","Đúng, pool càng lớn thì service càng chịu được nhiều tải","Sai, nên tắt connection pool để mỗi request tự mở kết nối"],"a":1},{"id":120,"h":1,"q":"Thứ tự đúng khi đưa một service mới lên K8s là:","o":["Deploy → đặt limits thật cao cho an toàn → load test khi có thời gian","Viết Helm chart → deploy lên K8s → load test toàn hệ thống → sửa lỗi phát sinh","Deploy lên K8s → bật HPA → sửa lỗi dần khi người dùng báo","Sửa lỗi → load test từng service → đặt limits/probe → deploy → load test tổng"],"a":3},{"id":121,"h":1,"q":"Server giới hạn upload 10MB bằng cách đọc toàn bộ file vào RAM rồi kiểm tra kích thước. Vấn đề là gì?","o":["Không có vấn đề, đây là cách làm chuẩn của mọi framework","Chỉ có vấn đề nếu file upload là video dung lượng lớn","Dễ bị DoS cạn RAM; phải chặn kích thước ở proxy/khi stream","Chỉ ảnh hưởng tốc độ upload với người dùng mạng chậm"],"a":2},{"id":122,"h":1,"q":"Dev nói: \"Mật khẩu DB lưu trong K8s Secret nên đã được mã hoá an toàn\". Đánh giá nào đúng?","o":["Sai, vì Secret chỉ lưu được chuỗi dưới 1KB nên dễ bị dò","Sai, Secret mặc định chỉ là base64, chưa được mã hoá","Đúng, Secret luôn được mã hoá AES256 khi lưu trong etcd","Đúng, miễn là namespace chứa Secret có tên khó đoán"],"a":1},{"id":123,"h":1,"q":"Server vừa cài lại hệ điều hành, dev chạy osh và nhận lỗi 403 \"has no approved host key\". Cách xử lý đúng là:","o":["Chạy lại osh enroll trên máy của dev","Xoá dòng của server trong ~/.osh/known_hosts rồi kết nối lại","Super admin hoặc root duyệt lại host key mới trên iPhone","Đặt host_pin_required = false trong gateway.toml"],"a":2},{"id":124,"h":0,"q":"Trên macbook mở file pdf bằng gì để đảm bảo an toàn?","o":["Chrome","Adobe Acrobat","Preview"],"a":2},{"id":125,"h":0,"q":"Máy hiển thị \"Android 13\" và \"Bản vá bảo mật: 1/3/2023\", hiện đã là năm 2026, máy vẫn chạy mượt. Kết luận đúng?","o":["Không sao, Android 13 vẫn là phiên bản hệ điều hành đủ mới","Máy thiếu hơn 3 năm bản vá bảo mật","Máy chắc chắn đã bị nhiễm mã độc do quá lâu không cập nhật","Không sao nếu chỉ cài app từ Google Play Store"],"a":1},{"id":126,"h":0,"q":"Pixel và Samsung có bảo mật tốt, vì sao công ty vẫn cấm Android?","o":["Android gửi toàn bộ nội dung tin nhắn về server Google","Khó quản lý đồng nhất nhiều hãng, nhiều phiên bản","Android không hỗ trợ ứng dụng chat mã hoá đầu cuối","Pixel và Samsung cũng được root sẵn để hãng thu thập dữ liệu"],"a":1},{"id":127,"h":0,"q":"Thông thường nếu không quy định gì thêm thì đi qua khẩu phải mang:","o":["Laptop, điện thoại làm việc giữ nguyên dữ liệu","Chỉ mang theo Yubikey để đăng nhập lại","Không mang theo bất kỳ thiết bị nào","Laptop, điện thoại làm việc đã được reset"],"a":3},{"id":128,"h":0,"q":"Theo policy cty passport nhân viên ai có quyền hỏi?","o":["HR","CTO","CPL","CEO"],"a":2},{"id":129,"h":0,"q":"Trước khi xoá Facebook chính chủ, cách làm nào giảm footprint tốt nhất?","o":["Đổi tên tài khoản sang tên ảo rồi giữ lại dùng tiếp","Gỡ tag, xoá bài, rời nhóm rồi mới xoá tài khoản","Xoá ngay tài khoản, Facebook sẽ tự xoá mọi dấu vết","Đặt mọi bài viết cũ ở chế độ \"Chỉ mình tôi\""],"a":1},{"id":130,"h":0,"q":"Bạn tạo Facebook ảo, không kết bạn với người quen, nhưng đăng ký bằng số điện thoại chính chủ. Rủi ro là gì?","o":["Không có rủi ro vì không kết bạn với ai quen","Người lưu số của bạn có thể được gợi ý kết bạn","Chỉ rủi ro nếu số điện thoại để công khai trên trang cá nhân","Facebook sẽ tự đổi tên tài khoản ảo thành tên thật"],"a":1},{"id":131,"h":0,"q":"Thuật toán mã hoá nào sau đây chưa thể bị phá bởi máy tính lượng tử","o":["X25519","AES256","RSA","MD5"],"a":1},{"id":132,"h":1,"q":"Tên file gốc do người dùng đặt được hiển thị trong danh sách file trên web. Cần lưu ý gì?","o":["Tên file có thể chứa payload XSS, phải encode khi hiển thị","Không cần xử lý vì tên file đã được hệ điều hành kiểm tra","Chỉ cần chuyển tên file sang chữ thường, bỏ dấu tiếng Việt","Chỉ cần cắt bớt tên file dài quá 50 ký tự"],"a":0},{"id":133,"h":1,"q":"Dev đề xuất: \"Cứ đưa lên K8s trước, service nào lỗi thì để K8s tự restart rồi tính sau\". Phản biện đúng nhất là:","o":["Đúng, chỉ cần bật thêm monitoring và alert là đủ kiểm soát","Đúng, K8s sinh ra để tự xử lý lỗi thay cho dev","Đúng, nhưng phải tăng số replicas lên tối thiểu 5 cho an toàn","Sai; lỗi chưa rõ nguyên nhân lên K8s càng khó debug hơn"],"a":3},{"id":134,"h":1,"q":"Cookie session đã đặt HttpOnly, dev kết luận \"giờ có XSS cũng không sao\". Tại sao sai?","o":["Vì JavaScript có thể tắt cờ HttpOnly trước khi đọc cookie","Vì HttpOnly chỉ có tác dụng trên Chrome, không có trên Safari","Vì kẻ gian vẫn đọc được cookie qua document.cookie","Vì script vẫn gửi request thay nạn nhân, cookie tự đính kèm"],"a":3},{"id":135,"h":1,"q":"Người nhận xác minh chữ ký số bằng khoá nào?","o":["Public key của người ký","Private key của người ký","Không cần khoá, chỉ cần so sánh hash","Private key của người nhận"],"a":0},{"id":136,"h":1,"q":"Secure Enclave của Apple hỗ trợ sinh khoá theo thuật toán nào?","o":["X25519","P-256","AES256","RSA 4096"],"a":1},{"id":137,"h":1,"q":"Dữ liệu người dùng nhập được hiển thị ở web (HTML), trả qua API JSON cho mobile app và xuất ra file CSV. Chiến lược đúng là:","o":["Encode HTML trước khi lưu để các nơi khác khỏi phải xử lý lại","Lưu dữ liệu gốc, encode theo ngữ cảnh khi xuất ra","Lọc sạch HTML ngay khi lưu vào database, dùng được cho mọi nơi","Chặn hết ký tự đặc biệt ngay từ form nhập liệu"],"a":1},{"id":138,"h":1,"q":"Chữ ký số KHÔNG đảm bảo điều nào sau đây?","o":["Giữ bí mật nội dung dữ liệu","Chống chối bỏ","Xác thực người gửi","Tính toàn vẹn của dữ liệu"],"a":0},{"id":139,"h":1,"q":"Hệ thống trả sai số dư do race condition khi 2 request cùng cập nhật một tài khoản. Dev tăng replicas từ 2 lên 10. Kết quả là:","o":["Lỗi xảy ra nhiều hơn; cần transaction/lock ở tầng dữ liệu","Hết lỗi vì mỗi pod xử lý ít request hơn nên ít xung đột","Không đổi vì K8s tự đồng bộ dữ liệu giữa các pod","Hết lỗi vì Service của K8s tự cân bằng tải đều cho các pod"],"a":0},{"id":140,"h":1,"q":"XSS là tấn công từ đâu:","o":["Thực thi script trên BE","Thực thi script trên nền tảng website","Thực thi ứng dụng cả FE và BE","Thực thi script ngay trên FE"],"a":3},{"id":141,"h":0,"q":"Rủi ro bị lộ thông tin Facebook sẽ ảnh hưởng tới?","o":["Bản thân và gia đình","Ảnh hưởng tới công ty và bạn bè","Tất cả ý trên"],"a":2},{"id":142,"h":0,"q":"Hành động nào của Facebook ảo dễ làm lộ danh tính nhất?","o":["Xem video mà không để lại bình luận gì","Bình luận trong nhóm cư dân chung cư","Theo dõi page của ca sĩ nổi tiếng","Like page tin tức công nghệ quốc tế"],"a":1},{"id":143,"h":0,"q":"Khi có người nhắn tin nói chuyển tiền để rút tên khỏi danh sách điều tra thì sao?","o":["Chuyển một ít tiền rồi hỏi khai thác thêm thông tin","Báo cấp trên","Hẹn gặp trực tiếp xem sao","Hỏi thêm thông tin rồi tuỳ tình hình"],"a":1},{"id":144,"h":0,"q":"Lý do chính khiến nhiều công ty hạn chế Android so với iPhone là:","o":["Android không mã hoá dữ liệu trên máy theo mặc định như iPhone","Android không có cơ chế sandbox, app nào cũng đọc được dữ liệu của app khác","Bản vá do từng hãng tự phát hành, nhiều máy nhận chậm hoặc bị ngừng hỗ trợ sớm","Android dùng Java nên app dễ bị dịch ngược và chiếm quyền hơn app viết bằng Swift"],"a":2},{"id":145,"h":0,"q":"Wifi công cộng và wifi nhà riêng khác nhau về gì theo ý nghĩa bảo mật?","o":["Wifi nhà riêng thì ít người dùng hơn","Wifi nhà riêng có tường lửa tốt hơn","Wifi công cộng dễ nhiễm virus hơn","Wifi công cộng dễ bị tấn công qua mạng nội bộ (LAN)"],"a":3},{"id":146,"h":1,"q":"OSH-CA dùng HSM có khoá ECDSA P-384. Khi ký chứng chỉ thì sao?","o":["Ký được nhưng chứng chỉ chỉ dùng 1 lần","Ký bình thường như P-256","Bị từ chối","Tự chuyển sang ký bằng RSA 4096"],"a":2},{"id":147,"h":1,"q":"Secure Enclave trên thiết bị Apple là gì?","o":["Phần mềm diệt virus tích hợp sẵn, chạy ngầm trong iOS","Chế độ VPN mặc định giúp mã hoá mọi kết nối của iPhone","Bộ xử lý bảo mật riêng, giữ khoá không cho lấy ra ngoài","Thư mục ẩn được mã hoá trên iCloud, chỉ chủ tài khoản mới mở được"],"a":2},{"id":148,"h":1,"q":"Code sau khi đăng nhập: location.href = new URLSearchParams(location.search).get(\"next\"). Cách sửa đúng là:","o":["Chỉ cho phép đường dẫn nội bộ hoặc domain trong whitelist","Encode HTML giá trị next trước khi gán vào location.href","Dùng window.open thay location.href để mở trong tab mới","Chuyển tham số next sang POST để không hiện trên URL"],"a":0},{"id":149,"h":1,"q":"Truyền dữ liệu giữa 2 máy tính trên internet người ta dùng mã hoá nào sau đây:","o":["Mã hoá bất đối xứng rsa","Mã hoá bất đối xứng x25519","Mã hoá đối xứng aes256"],"a":2},{"id":150,"h":1,"q":"Mật khẩu database trong repo public đã được mã hoá AES-256, khoá giải mã được để trong một file hằng số khác cùng repo. Đánh giá nào đúng?","o":["An toàn vì AES-256 chưa bị phá, kể cả bởi máy tính lượng tử","An toàn nếu khoá giải mã được đặt trong file khác tên khó đoán","Không an toàn, khoá đi cùng dữ liệu mã hoá thì coi như không mã hoá","Chỉ không an toàn nếu dùng AES-128"],"a":2},{"id":151,"h":0,"q":"Khi đồng nghiệp vay tiền thì sao?","o":["Cho vay một ít rồi nhắc nhẹ nội quy công ty","Cho vay","Không cho vay","Báo cấp trên"],"a":2},{"id":152,"h":0,"q":"Website production vẫn deploy kèm file .map (source map). Rủi ro là gì?","o":["Không rủi ro, chỉ làm website tải chậm hơn một chút","Chỉ lộ file CSS và cấu trúc giao diện của website","Lộ mã nguồn gốc: comment, tên biến, endpoint ẩn","Chỉ ảnh hưởng SEO vì Google đánh giá thấp file thừa"],"a":2},{"id":153,"h":0,"q":"Ứng dụng trên iOS bảo mật hơn Android vì sao","o":["Vì app viết bằng Swift an toàn hơn app viết bằng Java/Kotlin","Vì Apple kiểm soát policy cho ứng dụng tốt hơn"],"a":1},{"id":154,"h":0,"q":"Tên hiển thị nào an toàn nhất cho Facebook ảo?","o":["Tên thật viết không dấu","Tên thật viết đảo ngược thứ tự","Biệt danh hồi đi học bạn bè hay gọi","Tên không liên quan gì đến bạn"],"a":3},{"id":155,"h":0,"q":"Khi một người lạ gửi cho bạn đường link website thì bạn nên:","o":["Mở an toàn bằng trình duyệt Safari khi máy bạn đã chắc chắn mở VPN, nếu cảm thấy bất thường thì báo cấp trên biết tình hình.","Mở ngay xem là gì","Tuyệt đối không được click xem, báo cho cấp trên biết tình hình"],"a":2},{"id":156,"h":0,"q":"Khi mất iPhone, passkey đồng bộ trong iCloud Keychain sẽ:","o":["Website sẽ gửi lại passkey mới qua email","Tự động chuyển sang YubiKey nếu đã đăng ký","Khôi phục lại từ iCloud trên máy mới","Mất vĩnh viễn, phải tạo lại tài khoản trên mọi website"],"a":2},{"id":157,"h":1,"q":"Dev mở phiên SSH bằng chứng chỉ OSH lúc 9:00, chứng chỉ hết hạn lúc 9:05. Lúc 9:30 phiên đó thế nào?","o":["Bị treo cho tới khi xin chứng chỉ mới","Vẫn chạy bình thường","Bị ngắt đúng lúc 9:05 khi chứng chỉ hết hạn","Chỉ còn quyền đọc, không chạy được lệnh"],"a":1},{"id":158,"h":0,"q":"Nhân viên tải file APK \"app công ty bản mới\" từ một group Telegram. Nhận định nào đúng?","o":["Play Protect không cảnh báo thì file chắc chắn an toàn","Cùng tên, icon và dung lượng với bản chính thức thì là bản thật","APK có thể đã bị sửa và ký lại, Android vẫn cho cài mới","Máy nhiễm mã độc ngay khi tải file về, dù chưa cài"],"a":2},{"id":159,"h":1,"q":"Mục đích chính của việc load test riêng từng service trước khi đưa lên K8s là:","o":["Không cần thiết vì HPA sẽ tự scale khi service bị quá tải","Biết giới hạn thật của service để đặt requests/limits và HPA","Để HPA học được ngưỡng tự scale phù hợp cho service","Để kiểm tra Dockerfile và image build chạy được trên cluster"],"a":1},{"id":160,"h":1,"q":"Hoá đơn được lưu ở bucket public với link dạng /files/invoice_1001.pdf. Rủi ro và cách xử lý đúng là:","o":["Không rủi ro vì người ngoài không biết cấu trúc link","Chỉ cần đánh số hoá đơn bắt đầu từ số lớn, ví dụ 900001","Bị đoán link (IDOR); dùng bucket private + signed URL ngắn hạn","Chỉ cần thêm đuôi .secure vào tên file để chặn tải về"],"a":2},{"id":161,"h":1,"q":"Chữ ký số được tạo bằng khoá nào?","o":["Private key của người ký","Public key của người nhận","Public key của người ký","Khoá AES dùng chung giữa 2 bên"],"a":0},{"id":162,"h":0,"q":"Có người gọi điện xưng là nhân viên ngân hàng, đọc đúng họ tên và số CCCD của bạn rồi yêu cầu đọc mã OTP để \"xác minh tài khoản\". Bạn nên:","o":["Không đọc OTP, tự kiểm tra trên app ngân hàng, báo cấp trên qua Viptalk","Yêu cầu họ gửi email từ địa chỉ ngân hàng xác nhận rồi mới đọc OTP","Đọc OTP vì họ đã biết đúng họ tên và số CCCD, chắc là nhân viên thật","Chỉ đọc 3 số đầu của OTP để thử xem họ có phải người của ngân hàng không"],"a":0},{"id":163,"h":0,"q":"(Laptop, Điện thoại) Nếu bạn phải lựa chọn: phá huỷ máy (có nguy cơ phải đền cho cty) và giữ lại máy có thể bị ép mở mật khẩu. Bạn sẽ chọn?","o":["Giữ lại","Huỷ máy"],"a":1},{"id":164,"h":0,"q":"Truy cập https://website-cty.com/.git/config trả về nội dung file. Điều này có nghĩa là:","o":["Chỉ lộ cấu hình git, kẻ gian không lấy được mã nguồn","Không sao, file config chỉ chứa tên nhánh và tên remote","Website đang bị tấn công DDoS nên lộ file hệ thống","Thư mục .git bị deploy, có thể dựng lại toàn bộ mã nguồn"],"a":3},{"id":165,"h":0,"q":"Mật khẩu iPhone nào sau đây ĐẠT đúng chữ của policy nhưng vẫn KHÔNG nên dùng?","o":["Dãy 6 số là ngày sinh của con bạn","Chỉ dùng Face ID, không đặt mật khẩu số","Dãy 4 số ngẫu nhiên không liên quan đến bạn","Mật khẩu chữ và số 10 ký tự ngẫu nhiên"],"a":0},{"id":166,"h":0,"q":"Máy Android đã mở khoá bootloader nhưng chưa root. Rủi ro chính là:","o":["Hacker có thể mở khoá màn hình máy từ xa qua mạng","Máy tự động gửi toàn bộ dữ liệu về hãng sản xuất","Người cầm máy nạp được hệ điều hành bị sửa đổi","Không có rủi ro vì chưa root, app vẫn được sandbox"],"a":2},{"id":167,"h":0,"q":"Có thể dùng WebAuthn để ký dữ liệu bất kỳ được không?","o":["Được nhưng không đáng tin cậy","Không được, WebAuthn chỉ dùng để đăng nhập"],"a":0},{"id":168,"h":1,"q":"Ảnh người dùng upload được decode rồi encode lại (re-encode) trước khi lưu. Lợi ích bảo mật chính là:","o":["Không có lợi ích bảo mật, chỉ giúp giảm dung lượng","Ảnh được mã hoá AES tự động khi lưu lên server","Loại bỏ payload nhúng ẩn và metadata EXIF (GPS)","Ảnh hiển thị đẹp và nét hơn trên mọi thiết bị"],"a":2},{"id":169,"h":1,"q":"Thư mục uploads/ nằm trong webroot của server PHP/Apache. Cách khắc phục triệt để nhất là:","o":["Kiểm tra đuôi file chỉ cho phép .jpg, .png, .gif","Lưu file ngoài webroot, thư mục upload không được chạy code","Chỉ cho phép người dùng đã đăng nhập và xác thực 2 lớp upload","Đổi tên thư mục upload thành chuỗi ngẫu nhiên khó đoán"],"a":1},{"id":170,"h":0,"q":"Hành động nào sau đây KHÔNG vi phạm policy công ty?","o":["Đặt mật khẩu iPhone 4 số cho nhanh mở máy","Đăng ảnh văn phòng, chỉ cho 3 người bạn thân xem","Dùng Zalo, chỉ để nhắn tin với gia đình","Bấm link chị ruột gửi qua tin nhắn, link trông bình thường"],"a":3},{"id":171,"h":0,"q":"Người ta nói máy tính cá nhân macOS bảo mật hơn vì?","o":["Virus không chạy được trên macOS","Cơ chế quản lý sandbox của Apple"],"a":1},{"id":172,"h":0,"q":"Firebase apiKey xuất hiện trong mã nguồn JavaScript của website. Đánh giá nào đúng?","o":["Không phải bí mật; an toàn nằm ở Security Rules và giới hạn key","Lỗ hổng nghiêm trọng, phải xoá khỏi code và tạo key mới ngay","An toàn tuyệt đối, Firebase tự bảo vệ không cần cấu hình gì","Chỉ nguy hiểm nếu website có nhiều người dùng truy cập"],"a":0},{"id":173,"h":1,"q":"Deploy bản mới có migration đổi tên cột trong database, dùng rolling update. Vấn đề gì có thể xảy ra?","o":["Chỉ lỗi nếu deploy bằng kubectl thay vì dùng Helm chart","K8s tự rollback migration database nếu pod mới bị lỗi","Pod bản cũ còn chạy sẽ lỗi vì cột cũ đã mất","Không có vấn đề vì rolling update đảm bảo không downtime"],"a":2},{"id":174,"h":1,"q":"Pod bị lỗi và restart liên tục, dev chạy kubectl logs nhưng không thấy log lúc lỗi xảy ra. Bài học là:","o":["Log mất theo container, cần thu log tập trung (ELK, Loki...)","Phải SSH vào node để đọc log của container đã chết","Cần tăng số replicas để log được giữ lại trên các pod khác","K8s không hỗ trợ xem log, phải tự ghi log ra file trong pod"],"a":0},{"id":175,"h":0,"q":"Facebook ảo (không mang tên thật) đăng ảnh khiến người khác lần ra nơi ở của bạn. Có bị phạt không?","o":["Không, vì policy chỉ cấm Facebook chính chủ","Chỉ bị phạt nếu ảnh có mặt của bạn","Có","Không, vì tài khoản không mang tên thật"],"a":2},{"id":176,"h":0,"q":"File release tải về cho người dùng có log/lỗi chứa đường dẫn như /Users/nguyenvana/projects/cty-abc/... Rủi ro là gì?","o":["Chỉ làm app chạy chậm do đọc sai đường dẫn file","Không rủi ro vì đó chỉ là đường dẫn thư mục trên máy dev","Chỉ lộ thông tin nếu người dùng tải về chạy trên macOS","Lộ tên máy, tên công ty, cấu trúc dự án để lừa đảo có chủ đích"],"a":3},{"id":177,"h":0,"q":"Vì sao công ty cấm mở file doc, excel bằng công cụ Microsoft office?","o":["Office không hỗ trợ lưu trữ cloud của công ty","Office chạy không mượt trên macOS","Nguy cơ dính virus trong mã macro","Bản quyền Office quá đắt so với Google Drive"],"a":2},{"id":178,"h":1,"q":"Cho phép người dùng upload avatar dạng SVG, phục vụ file ngay trên domain chính. Rủi ro và cách xử lý đúng là:","o":["Chỉ cần đổi đuôi file thành .png khi lưu lên server","Không rủi ro vì SVG là ảnh, trình duyệt không chạy code trong ảnh","SVG có thể chứa script; chuyển sang PNG hoặc dùng domain riêng","Chỉ cần giới hạn dung lượng file SVG dưới 1MB"],"a":2},{"id":179,"h":1,"q":"Chạy install-pam-zta-ca.sh trên server đích xong, điều nào sau đây ĐÚNG?","o":["sshd bị restart, phiên đang mở bị ngắt","Private key của CA được copy lên server","authorized_keys bị xoá để chặn key tĩnh","sshd có thêm TrustedUserCAKeys của CA"],"a":3},{"id":180,"h":0,"q":"Dữ liệu cá nhân bị lộ trên Facebook thì nguy cơ gì?","o":["Bị theo dõi hoặc dùng cho mục đích lừa đảo","Bị hack vào máy tính/điện thoại cá nhân"],"a":0},{"id":181,"h":0,"q":"Passkey có thể lưu trên YubiKey không?","o":["Có, đó là passkey gắn với thiết bị, không đồng bộ","Có, và passkey đó tự động đồng bộ lên iCloud để dự phòng","Không, passkey chỉ lưu được trên điện thoại và máy tính","Không, YubiKey chỉ tạo được mã OTP 6 số"],"a":0},{"id":182,"h":1,"q":"Trang admin nội bộ hiển thị log truy cập gồm IP và User-Agent, không escape vì \"chỉ admin xem\". Rủi ro là gì?","o":["Script giấu trong User-Agent sẽ chạy khi admin xem log","Chỉ rủi ro nếu admin dùng trình duyệt cũ không có bộ lọc XSS","Không có rủi ro vì người ngoài không vào được trang admin","Chỉ làm sai định dạng hiển thị khi User-Agent quá dài"],"a":0},{"id":183,"h":0,"q":"Một app đèn pin xin quyền Trợ năng (Accessibility). Vì sao đây là dấu hiệu nguy hiểm?","o":["App bật camera, micro ngầm mà không hiện biểu tượng báo","App tự root máy mà không cần mở khoá bootloader","App đọc được màn hình và tự bấm thay bạn trong app khác","Không nguy hiểm, Android tự thu hồi quyền này sau 24 giờ"],"a":2},{"id":184,"h":0,"q":"Có người nhắn tin tuyển dụng \"việc nhẹ lương cao\", yêu cầu gửi ảnh CCCD 2 mặt và ảnh selfie cầm CCCD để \"làm hồ sơ\". Rủi ro lớn nhất là:","o":["Bị mạo danh để mở tài khoản, vay tiền hoặc lừa đảo","Không rủi ro nếu công ty tuyển dụng có website và fanpage","Bị gửi quảng cáo và tin nhắn rác về việc làm","Bị lộ số điện thoại và bị gọi điện làm phiền liên tục"],"a":0},{"id":185,"h":0,"q":"Bạn nhận được tin nhắn từ tài khoản chat của sếp: \"Anh đang họp, em chuyển gấp giúp anh khoản này, xong anh giải thích\". Bạn nên:","o":["Nhắn sếp qua Viptalk và nhắn thêm một người nữa confirm rồi mới làm","Chuyển ngay vì đúng tài khoản của sếp, chậm trễ sẽ ảnh hưởng công việc","Hỏi lại ngay trong cuộc chat đó xem có đúng là sếp đang nhắn không","Chuyển nhưng chụp màn hình lại toàn bộ cuộc chat để làm bằng chứng"],"a":0},{"id":186,"h":0,"q":"Người lạ gửi link qua tin nhắn. Bạn chỉ nhấn giữ để xem trước chứ không bấm vào. Đánh giá nào đúng?","o":["An toàn, không vi phạm","Chỉ vi phạm nếu trang yêu cầu đăng nhập","Không vi phạm nếu đã tắt JavaScript của Safari","Vi phạm policy"],"a":3},{"id":187,"h":0,"q":"Bạn không còn Facebook chính chủ. Bạn bè đăng ảnh đi chơi có mặt bạn, chú thích tên thật và địa điểm. Bạn nên:","o":["Không cần làm gì vì bạn không có tài khoản để bị tag","Nhờ bạn gỡ ảnh, dặn không đăng ảnh có mặt mình","Tạo lại Facebook chính chủ để tự gỡ tag","Báo cáo ảnh với Facebook để Facebook tự gỡ"],"a":1},{"id":188,"h":0,"q":"Điểm yếu lớn nhất của passkey đồng bộ là gì?","o":["Phụ thuộc an toàn của tài khoản Apple ID/Google","Phải mua thêm thiết bị phần cứng riêng để lưu","Dễ bị phishing vì passkey không gắn với tên miền","Không dùng được trên máy tính, chỉ dùng trên điện thoại"],"a":0},{"id":189,"h":0,"q":"Khi bị cưỡng chế mở máy ra rồi, nếu bị hỏi mật khẩu mở khoá appchat (viptalk) thì sao:","o":["Cung cấp passcode","Cung cấp mk khẩn cấp"],"a":1},{"id":190,"h":1,"q":"App bị memory leak, chạy vài tiếng là pod bị OOMKilled rồi K8s tự khởi động lại. Đánh giá nào đúng?","o":["Restart chỉ che lỗi; leak vẫn còn, phải profiling và sửa code","Tăng số replicas để luôn có pod khác bù khi một pod restart","Không sao, K8s tự phục hồi nên coi như sự cố đã được xử lý","Tăng memory limit lên gấp đôi là giải quyết được triệt để"],"a":0},{"id":191,"h":0,"q":"Khi chụp hình nơi ở đăng lên Facebook thì có thể bị lộ gì?","o":["Thiết bị truy cập","Vị trí địa lý","Địa chỉ IP"],"a":1},{"id":192,"h":0,"q":"Theo policy công ty, lý do cấm Zalo là gì?","o":["Nội dung trên Zalo bị một công ty tư nhân kiểm soát","Zalo không mã hoá tin nhắn khi dùng wifi công cộng","Zalo không có trên App Store chính thức","Zalo bị hack quá nhiều, giống Telegram"],"a":0},{"id":193,"h":0,"q":"Dev đã dùng tên giả và email noreply của GitHub khi commit lên repo public. Thông tin nào VẪN có thể làm lộ vị trí địa lý của dev?","o":["Toạ độ GPS của máy lúc push code lên","Địa chỉ MAC của card mạng máy tính","Địa chỉ IP của máy tại thời điểm commit","Múi giờ trong thời gian commit (+0700)"],"a":3},{"id":194,"h":0,"q":"Đối tác chỉ dùng Telegram và nhất quyết không đổi. Cách xử lý đúng là:","o":["Nhờ người thân nhắn Telegram hộ","Đề nghị đối tác chuyển sang nhắn qua Zalo","Dùng Telegram web trên máy cá nhân, xong thì đăng xuất","Không dùng Telegram, báo cấp trên"],"a":3},{"id":195,"h":0,"q":"Nhiều app ngân hàng từ chối chạy trên máy đã root. App biết bằng cách nào?","o":["Quét toàn bộ file trong máy để tìm virus","Dùng Play Integrity API / key attestation","Đối chiếu IMEI với danh sách máy đã root của Google","Hỏi nhà mạng qua số điện thoại đang gắn trong máy"],"a":1},{"id":196,"h":0,"q":"Mẹ bạn đăng lên Facebook: \"Con trai tôi mới chuyển về làm ở quận 7\". Cách xử lý đúng là:","o":["Báo cáo bài viết để Facebook xoá","Nhờ mẹ gỡ bài và dặn người thân không đăng về mình","Không sao vì đó là tài khoản của mẹ, không phải của bạn","Bình luận đính chính là mình đã nghỉ việc"],"a":1},{"id":197,"h":0,"q":"Thông tin họ tên, passport, địa chỉ nhà của bản thân thì nên lưu ở đâu?","o":["Lưu ở phần mềm mã hoá Cryptomator","Nén 7z đặt mật khẩu dài, lưu ở drive công ty","Lưu ở Cryptomator, xoá các file ở nơi khác","Note trên iPhone cá nhân, đã bật mật khẩu cho ghi chú"],"a":2},{"id":198,"h":0,"q":"Bạn nhận SMS: \"Đơn hàng của bạn giao không thành công, vui lòng cập nhật địa chỉ tại link sau\". Bạn nên:","o":["Không bấm, tự kiểm tra đơn trong app mua hàng chính thức","Trả lời tin nhắn để hỏi mã đơn hàng trước khi bấm link","Bấm link để cập nhật vì mình đang thật sự chờ một đơn hàng","Bấm link xem thử nhưng tuyệt đối không nhập mật khẩu hay OTP"],"a":0},{"id":199,"h":0,"q":"Bạn đã xoá hẳn Facebook chính chủ. Thông tin nào VẪN có thể còn lại?","o":["Không còn gì, Facebook xoá sạch toàn bộ dấu vết","Chỉ còn ảnh đại diện và ảnh bìa cũ","Chỉ còn danh sách bạn bè, không còn ảnh hay bài viết","Ảnh người khác đăng có bạn, tin nhắn đã gửi"],"a":3},{"id":200,"h":0,"q":"Để an toàn hơn, file doc, docx, xls, xlsx nên mở bằng gì?","o":["Mở bằng Google Drive","Microsoft Office"],"a":0},{"id":201,"h":0,"q":"Bảo vệ dữ liệu chat là cần bảo vệ cho:","o":["Tài khoản của bản thân","Tài khoản của bản thân và của bạn trong danh sách","Tài khoản của bản thân, tài khoản của bạn trong danh sách và bạn của bạn trong danh sách."],"a":1},{"id":202,"h":0,"q":"Nhân viên root máy bằng Magisk rồi bật \"ẩn root\" để app ngân hàng và app công ty không phát hiện. Đánh giá nào đúng?","o":["Root tự gỡ sau khi khởi động lại nên không đáng lo","Chỉ vi phạm quy định công ty, không có rủi ro kỹ thuật nào","Rủi ro vẫn nguyên, chỉ qua mặt được việc kiểm tra","An toàn vì các app đã không còn phát hiện thấy root"],"a":2},{"id":203,"h":0,"q":"Image Docker public: một layer copy file .env vào, layer sau đó xoá file .env đi. Đánh giá nào đúng?","o":["An toàn nếu image được nén và ký số trước khi push","An toàn vì file đã bị xoá trong image cuối cùng","Chỉ không an toàn nếu đẩy lên Docker Hub, registry khác thì không","Không an toàn, file vẫn nằm trong layer trước"],"a":3},{"id":204,"h":0,"q":"Laptop, điện thoại luôn luôn trong tình trạng nào sau đây là đúng?","o":["Luôn sạch sẽ, nguyên vẹn và được cập nhật hệ điều hành mới nhất","Luôn được bảo quản cẩn thận, tuyệt đối không để hư hỏng, rơi vỡ hay mất mát","Luôn mở sẵn, đăng nhập sẵn mọi công cụ để làm việc được ngay khi cần","Sẵn sàng reset, đổi hoặc mất máy mà không mất data hay ảnh hưởng công việc"],"a":3},{"id":205,"h":0,"q":"Theo policy cty thì dữ liệu backup ở đâu phòng ngừa trường hợp mất mát?","o":["Backup ngay trên máy, ở ổ đĩa khác","Github và Google Drive công ty cấp","Server riêng của công ty tại văn phòng","Ổ cứng ngoài cất trong két an toàn"],"a":1},{"id":206,"h":0,"q":"Khi qua khẩu cán bộ hỏi đi nước ngoài làm gì thì nên trả lời sao để họ khỏi hỏi thêm?","o":["Đi làm cty nhà hàng khách sạn","Đi làm cty phần mềm IT","Đi làm cty tiền ảo, blockchain","Đi làm cty tuyển dụng nhân sự"],"a":0},{"id":207,"h":0,"q":"Thông tin passport nếu cho gửi cho bộ phận chuyên trách thì gửi qua đâu?","o":["Telegram","Viptalk","Whatsapp","Signal"],"a":1},{"id":208,"h":0,"q":"Khi travel, cty yêu cầu phải mang máy trắng thì nên mang theo gì để tiếp tục đăng nhập làm việc khi qua khẩu:","o":["Ổ cứng di động","iPhone đăng nhập sẵn","Yubikey","Usb"],"a":2},{"id":209,"h":0,"q":"Khi 2 người vừa là người thân trong gia đình, vừa là đồng nghiệp trong công ty vậy thì có được phép vay tiền nhau không?","o":["Có","Không"],"a":0},{"id":210,"h":0,"q":"Người thân gọi video call qua Facebook/Zalo, hình ảnh mờ, giọng hơi lạ, nói đang gặp chuyện gấp và cần chuyển tiền ngay. Bạn nên:","o":["Chuyển ngay vì đã thấy rõ mặt người thân qua video call","Không chuyển, xác minh qua Viptalk hoặc nhờ người thân khác xác nhận","Chuyển trước một ít cho họ xử lý gấp, rồi hỏi lại sau","Hỏi ngày sinh và tên thú cưng ngay trong cuộc gọi để kiểm tra danh tính"],"a":1},{"id":211,"h":0,"q":"Khác nhau passcode và durex password (mật khẩu khẩn cấp)","o":["Passcode khi nhập vào thì sẽ reset data trên app, còn durex passcode khi nhập vào sẽ mở khoá app","Passcode khi nhập vào sẽ mở khoá app, Durex passcode khi nhập vào thì sẽ reset data trên app","Passcode dùng để login, còn durex passcode dùng để thoát khẩn cấp","Passcode dùng để login, còn durex passcode dùng để bảo vệ cấp 2"],"a":1},{"id":212,"h":0,"q":"Biện pháp hiệu quả nhất để ngăn secret bị đẩy lên git public là:","o":["Review code thủ công kỹ lưỡng trước mỗi lần merge","Quét toàn bộ repo bằng công cụ tự động mỗi tháng một lần","Nhắc nhở dev cẩn thận và ký cam kết khi commit","Pre-commit hook quét secret và bật push protection"],"a":3},{"id":213,"h":0,"q":"Phần mềm chat mã hoá E2EE thì:","o":["Dữ liệu chat được xoá sạch sau khi đọc","Chỉ người gửi và người nhận đọc được nội dung, server không đọc được nội dung","Dữ liệu được mã hoá từ server chat giải mã tại client","Chỉ người gửi và người nhận đọc được nội dung, server lưu nội dung"],"a":1}];
+const TEST_EASY = 10, TEST_HARD = 20, TEST_SIZE = 30, TIME_LIMIT = 10*60*1000;
+const CLUSTERS = [[7,128],[10,36,151],[62,104,211],[3,105,155]];
+const PIN_RE = /^(tất cả|cả hai|không có cái nào)/i;
+const KEY = "onluyen-baomat-v1";
+const byId = {}; BANK.forEach(q => byId[q.id] = q);
+const clusterOf = {}; CLUSTERS.forEach((c,i) => c.forEach(id => clusterOf[id] = i));
+const EASY = BANK.filter(q => !q.h).map(q => q.id), HARD = BANK.filter(q => q.h).map(q => q.id);
+
+let S = pauseOnLoad(load());
+function pauseOnLoad(st){ if (st.test && !st.result && st.test.deadline){ st.test.remaining = Math.max(0, st.test.deadline - Date.now()); st.test.deadline = null; } return st; }
+let screen = S.result ? "result" : "home";
+let tick = null;
+
+function blank(){ return {round:1, covered:{}, passes:{}, testNo:0, test:null, result:null, timer:true, passedTests:0}; }
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.covered) return Object.assign(blank(), s);}catch(e){} return blank(); }
+function save(){ S.updatedAt = Date.now(); const json = JSON.stringify(S); try{ localStorage.setItem(KEY, json); }catch(e){} idbPut(json); queueRemote(); }
+
+/* IndexedDB is the main on-device store; localStorage is a mirror. navigator.storage.persist() asks the
+   browser not to evict it when space runs low. */
+let idbP = null, idbOk = false;
+function idbOpen(){
+  if (idbP) return idbP;
+  idbP = new Promise((res, rej) => {
+    try{
+      const r = indexedDB.open("cuu-duong-than-cong", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+      r.onblocked = () => rej(new Error("blocked"));
+    }catch(e){ rej(e); }
+  });
+  return idbP;
+}
+async function idbGet(){
+  const db = await idbOpen();
+  return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(KEY); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+}
+async function idbPut(json){
+  try{
+    const db = await idbOpen();
+    await new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(json, KEY); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    idbOk = true;
+  }catch(e){ idbOk = false; storeNote(); }
+}
+function adopt(theirs){
+  if (!(theirs && theirs.covered && (theirs.updatedAt || 0) > (S.updatedAt || 0))) return false;
+  S = pauseOnLoad(Object.assign(blank(), theirs));
+  const json = JSON.stringify(S);
+  try{ localStorage.setItem(KEY, json); }catch(e){}
+  idbPut(json);
+  if (screen !== "test"){ screen = S.result ? "result" : "home"; render(); }
+  return true;
+}
+async function connectLocal(){
+  try{
+    const raw = await idbGet(); idbOk = true;
+    let theirs = null; try{ if (raw) theirs = JSON.parse(raw); }catch(e){}
+    if (!adopt(theirs) && (S.updatedAt || S.testNo)) idbPut(JSON.stringify(S));
+  }catch(e){ idbOk = false; }
+  try{ if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
+  storeNote();
+}
+
+/* Account storage: progress is kept in the artifact's per-person database when the viewer can write it,
+   so it survives cleared browser data and follows the account across devices. localStorage stays as a fallback. */
+let remote = null, remoteTimer = null, remoteBusy = false, remoteDirty = false;
+function lsWorks(){ try{ localStorage.setItem("__t", "1"); const ok = localStorage.getItem("__t") === "1"; localStorage.removeItem("__t"); return ok; }catch(e){ return false; } }
+function storeNote(){
+  const el = document.getElementById("store-note"); if (!el) return;
+  el.textContent = remote ? "Công lực được ghi vào bộ nhớ IndexedDB của trình duyệt và vào tài khoản Claude của bạn, đổi máy vẫn giữ nguyên."
+    : idbOk ? "Công lực được ghi vào bộ nhớ IndexedDB của trình duyệt này. Đổi máy hoặc trình duyệt là phải luyện lại từ đầu."
+    : lsWorks() ? "Công lực chỉ được ghi tạm trên trình duyệt này. Đổi máy hoặc trình duyệt là phải luyện lại từ đầu."
+    : "Trình duyệt đang chặn bộ nhớ của trang này, tải lại trang là mất tiến độ.";
+}
+function queueRemote(){ if (!remote) return; remoteDirty = true; clearTimeout(remoteTimer); remoteTimer = setTimeout(flushRemote, 800); }
+async function flushRemote(){
+  if (!remote || remoteBusy || !remoteDirty) return;
+  remoteBusy = true; remoteDirty = false;
+  try { await remote.set({state: JSON.stringify(S), updatedAt: S.updatedAt || Date.now()}); }
+  catch(e){
+    if (e && e.code === "unavailable"){ remoteDirty = true; setTimeout(flushRemote, 1500 + Math.random()*1000); }
+    else if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted" || e.code === "capability_disabled" || e.code === "capability_removed")){ remote = null; storeNote(); }
+  }
+  remoteBusy = false;
+  if (remoteDirty) flushRemote();
+}
+async function connectRemote(){
+  try{
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    if ((await user.can("data.write")) === false) return;
+    const ref = db.doc("data/users/" + uid + "/progress");
+    const snap = await ref.get();
+    remote = ref;
+    const d = snap.exists ? snap.data() : null;
+    let theirs = null;
+    try { if (d && d.state) theirs = JSON.parse(d.state); } catch(e){}
+    if (adopt(theirs)){} else if (S.updatedAt || S.testNo){ remoteDirty = true; flushRemote(); }
+    storeNote();
+  }catch(e){ remote = null; storeNote(); }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden"){ clearTimeout(remoteTimer); flushRemote(); } });
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* Draw n questions from a pool: questions not yet mastered this round first,
+   then fill with the least-practised mastered ones. Avoid near-duplicates in one test when possible. */
+function draw(pool, n, used){
+  const fresh = shuffle(pool.filter(id => !S.covered[id]));
+  const old = shuffle(pool.filter(id => S.covered[id])).sort((a,b) => (S.passes[a]||0) - (S.passes[b]||0));
+  const order = fresh.concat(old), picked = [], skipped = [];
+  for (const id of order){
+    if (picked.length >= n) break;
+    const c = clusterOf[id];
+    if (c !== undefined && used.has(c)){ skipped.push(id); continue; }
+    picked.push(id); if (c !== undefined) used.add(c);
+  }
+  for (const id of skipped){ if (picked.length >= n) break; picked.push(id); }
+  return picked;
+}
+function newTest(){
+  if (EASY.every(id => S.covered[id]) && HARD.every(id => S.covered[id])){ S.round++; S.covered = {}; }
+  const used = new Set();
+  const ids = draw(HARD, TEST_HARD, used).concat(draw(EASY, TEST_EASY, used));
+  S.testNo++;
+  S.test = {no:S.testNo, ids, attempt:0};
+  S.result = null;
+  startAttempt();
+}
+function startAttempt(){
+  const t = S.test;
+  t.attempt++;
+  t.order = shuffle(t.ids);
+  t.perm = {};
+  t.ids.forEach(id => {
+    const q = byId[id], idx = q.o.map((_,i) => i);
+    const free = idx.filter(i => !PIN_RE.test(q.o[i])), pinned = idx.filter(i => PIN_RE.test(q.o[i]));
+    t.perm[id] = shuffle(free).concat(pinned);
+  });
+  t.ans = {};
+  t.started = Date.now();
+  t.deadline = S.timer ? Date.now() + TIME_LIMIT : null;
+  S.result = null;
+  save();
+  go("test");
+}
+function grade(timedOut){
+  const t = S.test; let right = 0; const wrong = [];
+  t.order.forEach(id => { if (t.ans[id] === byId[id].a) right++; else wrong.push(id); });
+  const pass = right === TEST_SIZE;
+  if (pass){ t.ids.forEach(id => { S.covered[id] = true; S.passes[id] = (S.passes[id]||0) + 1; }); S.passedTests++; }
+  S.result = {right, wrong, pass, timedOut:!!timedOut, used: Date.now() - t.started, ans: Object.assign({}, t.ans), order: t.order.slice(), perm: t.perm, attempt: t.attempt};
+  t.deadline = null;
+  save();
+  go("result");
+}
+
+function go(s){
+  const t = S.test;
+  if (screen === "test" && s !== "test" && t && t.deadline){ t.remaining = Math.max(0, t.deadline - Date.now()); t.deadline = null; save(); }
+  if (s === "test" && t && !S.result){ if (S.timer && !t.deadline) t.deadline = Date.now() + (t.remaining != null ? t.remaining : TIME_LIMIT); if (!S.timer) t.deadline = null; t.remaining = null; save(); }
+  screen = s; render(); window.scrollTo({top:0}); }
+function coveredCount(pool){ return pool.filter(id => S.covered[id]).length; }
+function fmt(ms){ ms = Math.max(0, ms); const s = Math.ceil(ms/1000); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+function timerSwitch(){
+  return `<button class="switch" role="switch" aria-checked="${S.timer}" data-act="timer"><span class="knob" aria-hidden="true"></span>Tính giờ 10 phút</button>`;
+}
+
+function mapCard(){
+  const cur = new Set(S.test && !(S.result && S.result.pass) ? S.test.ids : []);
+  const cells = pool => pool.map(id => `<i class="${S.covered[id] ? "on" : cur.has(id) ? "cur" : ""}" title="Câu ${id}"></i>`).join("");
+  const total = coveredCount(EASY) + coveredCount(HARD);
+  return `<section class="mapcard" aria-label="Tiến độ phủ kho câu hỏi">
+    <div class="maphead"><strong>${total}<span style="font-size:20px;color:var(--muted)">/${BANK.length}</span></strong><span>câu đã thuộc${S.round > 1 ? `, vòng ${S.round}` : ""}</span></div>
+    <div class="pool"><div class="pool-label"><span>Nâng cao</span><span>${coveredCount(HARD)}/${HARD.length}</span></div><div class="grid">${cells(HARD)}</div></div>
+    <div class="pool"><div class="pool-label"><span>Cơ bản</span><span>${coveredCount(EASY)}/${EASY.length}</span></div><div class="grid">${cells(EASY)}</div></div>
+    <div class="legend"><span><b style="background:var(--amber)"></b>Đã thuộc (nằm trong đề đạt 30/30)</span><span><b style="box-shadow:inset 0 0 0 1.5px var(--ink)"></b>Trong đề đang làm</span><span><b style="background:var(--cell)"></b>Chưa gặp</span></div>
+  </section>`;
+}
+
+function renderHome(){
+  const t = S.test, inProgress = t && !(S.result && S.result.pass);
+  const total = coveredCount(EASY) + coveredCount(HARD);
+  const remainingTests = Math.max(Math.ceil((EASY.length - coveredCount(EASY))/TEST_EASY), Math.ceil((HARD.length - coveredCount(HARD))/TEST_HARD));
+  let status, primary;
+  if (!t){
+    status = `<p class="s1">Chưa luyện đề nào</p><p class="s2">Cần vượt khoảng ${remainingTests} đề với 30/30 mới luyện thông ${BANK.length} câu.</p>`;
+    primary = `<button class="btn btn-primary" data-act="new">Bắt đầu đề 1</button>`;
+  } else if (inProgress){
+    status = `<p class="s1">Đề ${t.no}, lần làm thứ ${t.attempt}</p><p class="s2">${S.result ? `Lần trước đúng ${S.result.right}/30. Chưa đủ hỏa hầu, phải đúng trọn 30 câu mới mở được đề mới.` : `Đã chọn ${Object.keys(t.ans).length}/30 câu.`}</p>`;
+    primary = S.result ? `<button class="btn btn-primary" data-act="retry">Làm lại đề ${t.no}</button>` : `<button class="btn btn-primary" data-act="resume">Làm tiếp đề ${t.no}</button>`;
+  } else {
+    status = total === BANK.length
+      ? `<p class="s1">Đã luyện thông ${BANK.length}/${BANK.length} câu</p><p class="s2">Đề tiếp theo mở vòng ${S.round + 1}, ôn lại từ trang đầu bí kíp.</p>`
+      : `<p class="s1">Đề ${t.no} đã luyện thành</p><p class="s2">Còn ${BANK.length - total} câu chưa thấu, khoảng ${remainingTests} đề nữa là viên mãn.</p>`;
+    primary = `<button class="btn btn-primary" data-act="new">Làm đề ${S.testNo + 1}</button>`;
+  }
+  return `<div class="home">
+    <section><div class="hero"><div class="vert" aria-hidden="true">九陽真經</div><div>
+      <h1>Luyện trọn ${BANK.length} câu, thần công mới thành.</h1>
+      <p class="lede">Mỗi đề là một cửa ải 30 câu: 10 câu cơ bản, 20 câu nâng cao. Phải đáp đúng trọn 30 câu mới được qua ải. Câu nào chưa từng gặp sẽ xuất hiện trước, cứ khổ luyện đủ số đề thì toàn bộ bí kíp không sót một câu.</p>
+      <div class="status">${status}</div>
+      <div class="actions">${primary}${timerSwitch()}</div>
+      <ul class="rules">
+        <li>Sai một câu là công phu chưa thành: luyện lại chính đề đó, câu hỏi và đáp án được đảo trận.</li>
+        <li>Luyện xong thì bấm Hoàn thành để chấm. Bật tính giờ thì chỉ có 10 phút, hết giờ bài tự được chấm.</li>
+        <li id="store-note">Công lực chỉ được ghi trên trình duyệt này. Đăng nhập Claude để giữ tiến độ khi đổi máy.</li>
+      </ul>
+    </div></div></section>
+    ${mapCard()}
+  </div>`;
+}
+
+function renderTest(){
+  const t = S.test, answered = Object.keys(t.ans).length;
+  const qs = t.order.map((id, i) => {
+    const q = byId[id], chosen = t.ans[id];
+    const opts = t.perm[id].map((oi, k) => `<button class="opt" role="radio" aria-checked="${chosen === oi}" data-act="pick" data-q="${id}" data-o="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("");
+    return `<article class="q" id="q${i+1}">
+      <div class="q-meta"><span class="q-no">Câu ${i+1}</span><span class="tag ${q.h ? "h" : "e"}">${q.h ? "Nâng cao" : "Cơ bản"}</span></div>
+      <p class="q-text">${esc(q.q)}</p>
+      <div class="opts" role="radiogroup" aria-label="Đáp án câu ${i+1}">${opts}</div>
+    </article>`;
+  }).join("");
+  return `<div class="testlayout">
+    <section>
+      <div class="testhead"><h2>Đề ${t.no}</h2><span>Lần làm thứ ${t.attempt}, 30 câu</span></div>
+      ${qs}
+      <div class="actions" style="margin-top:24px"><button class="btn btn-primary" data-act="finish">Hoàn thành</button><button class="btn btn-ghost" data-act="home">Tạm dừng, về trang đầu</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><h3>Thời gian</h3><div id="timer-side" class="timer"></div><div style="margin-top:12px">${timerSwitch()}</div></div>
+      <div class="panel"><h3 id="answered-side">Đã chọn ${answered}/30</h3>${navGrid()}</div>
+      <button class="btn btn-primary" data-act="finish">Hoàn thành</button>
+    </aside>
+  </div>
+  <div class="bar">
+    <button class="info" data-act="sheet"><b id="answered-bar">${answered}/30 đã chọn</b><span>Chạm để xem danh sách câu</span></button>
+    <span class="t" id="timer-bar"></span>
+    <button class="btn btn-primary" data-act="finish">Hoàn thành</button>
+  </div>`;
+}
+function navGrid(){
+  const t = S.test;
+  return `<div class="nav">${t.order.map((id,i) => `<button class="${t.ans[id] !== undefined ? "done" : ""}" data-act="jump" data-i="${i+1}" aria-label="Câu ${i+1}">${i+1}</button>`).join("")}</div>`;
+}
+
+function renderResult(){
+  const r = S.result, t = S.test;
+  const head = r.pass
+    ? `<p class="verdict">Đạt 30/30. Đề ${t.no} đã luyện thành.</p><p class="verdict-sub">${r.attempt > 1 ? `Sau ${r.attempt} lần khổ luyện. ` : ""}30 câu của đề này đã nhập vào công lực.</p>`
+    : `<p class="verdict">Chưa đạt. Còn ${r.wrong.length} câu sơ hở.</p><p class="verdict-sub">Nghiền ngẫm các câu sai bên dưới rồi luyện lại đề ${t.no}. Câu hỏi và đáp án sẽ được đảo trận.</p>`;
+  const btn = r.pass
+    ? `<button class="btn btn-primary" data-act="new">Làm đề ${S.testNo + 1}</button>`
+    : `<button class="btn btn-primary" data-act="retry">Làm lại đề ${t.no}</button>`;
+  const review = r.wrong.map(id => {
+    const q = byId[id], pos = r.order.indexOf(id) + 1, mine = r.ans[id];
+    return `<div class="rq"><p class="qt">Câu ${pos}. ${esc(q.q)}</p>
+      <p class="mine"><span class="lbl">Bạn chọn</span>${mine === undefined ? "Chưa chọn" : esc(q.o[mine])}</p>
+      <p class="right"><span class="lbl">Đáp án đúng</span>${esc(q.o[q.a])}</p></div>`;
+  }).join("");
+  return `<div class="result">
+    ${r.timedOut ? `<div class="banner">Hết 10 phút, nén nhang đã tàn. Bài đã được chấm.</div>` : ""}
+    <div class="score ${r.pass ? "pass" : ""}"><div class="big">${r.right}<small>/30</small></div><div class="seal" aria-hidden="true">${r.pass ? "功<br>成" : "再<br>練"}</div></div>
+    ${head}
+    <div class="actions">${btn}<button class="btn btn-ghost" data-act="home">Xem tiến độ</button></div>
+    ${r.wrong.length ? `<div class="review"><h3>Các câu sai</h3>${review}</div>` : ""}
+    <p style="color:var(--muted);font-size:14px;margin-top:28px">Thời gian làm: ${fmt(r.used)}</p>
+  </div>`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  clearInterval(tick); tick = null;
+  if (screen === "test" && (!S.test || S.result)) screen = S.result ? "result" : "home";
+  document.getElementById("top-right").innerHTML = screen !== "home"
+    ? `<button class="link-btn" data-act="home">Tiến độ</button>` : (S.testNo ? `<button class="link-btn" data-act="reset">Xoá tiến độ</button>` : "");
+  app.innerHTML = screen === "test" ? renderTest() : screen === "result" ? renderResult() : renderHome();
+  storeNote();
+  if (screen === "test"){ updateTimer(); tick = setInterval(updateTimer, 500); }
+}
+function updateTimer(){
+  const t = S.test, side = document.getElementById("timer-side"), bar = document.getElementById("timer-bar");
+  if (!t) return;
+  if (!t.deadline){ if (side){ side.textContent = "Không tính giờ"; side.className = "timer off"; } if (bar) bar.textContent = ""; return; }
+  const left = t.deadline - Date.now();
+  if (left <= 0){ closeLayer(); grade(true); return; }
+  const low = left < 60000;
+  if (side){ side.textContent = fmt(left); side.className = "timer" + (low ? " low" : ""); }
+  if (bar){ bar.textContent = fmt(left); bar.className = "t" + (low ? " low" : ""); }
+}
+function refreshCounts(){
+  const n = Object.keys(S.test.ans).length;
+  const a = document.getElementById("answered-side"), b = document.getElementById("answered-bar");
+  if (a) a.textContent = `Đã chọn ${n}/30`; if (b) b.textContent = `${n}/30 đã chọn`;
+  document.querySelectorAll(".side .nav").forEach(el => el.outerHTML = navGrid());
+}
+
+function dialog(title, body, actions){
+  document.getElementById("layer").innerHTML = `<div class="scrim" data-act="close-bg"><div class="dialog sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t">${title}</h3>${body}<div class="actions">${actions}</div></div></div>`;
+  const f = document.querySelector("#layer .dialog .btn-primary, #layer .dialog button"); if (f) f.focus();
+}
+function closeLayer(){ document.getElementById("layer").innerHTML = ""; }
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act;
+  if (act === "close-bg"){ if (e.target === el) closeLayer(); return; }
+  switch (act){
+    case "new": closeLayer(); newTest(); break;
+    case "retry": startAttempt(); break;
+    case "resume": go("test"); break;
+    case "home": closeLayer(); go("home"); break;
+    case "close": closeLayer(); break;
+    case "timer":
+      S.timer = !S.timer;
+      if (S.test && !S.result && screen === "test") S.test.deadline = S.timer ? Date.now() + TIME_LIMIT : null;
+      save();
+      document.querySelectorAll('[data-act="timer"]').forEach(b => b.setAttribute("aria-checked", S.timer));
+      if (screen === "test") updateTimer();
+      break;
+    case "pick": {
+      const id = +el.dataset.q, o = +el.dataset.o;
+      S.test.ans[id] = o; save();
+      el.parentElement.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-checked", b === el));
+      refreshCounts(); break;
+    }
+    case "jump": closeLayer(); document.getElementById("q" + el.dataset.i).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); break;
+    case "sheet": dialog(`Đã chọn ${Object.keys(S.test.ans).length}/30`, navGrid(), `<button class="btn btn-ghost" data-act="close">Đóng</button>`); document.querySelector("#layer .dialog .nav").style.marginBottom = "20px"; break;
+    case "finish": {
+      const left = TEST_SIZE - Object.keys(S.test.ans).length;
+      if (left > 0) dialog(`Còn ${left} câu chưa chọn`, `<p>Câu bỏ trống sẽ tính là sai. Vẫn nộp bài để chấm?</p>`, `<button class="btn btn-ghost" data-act="close">Làm tiếp</button><button class="btn btn-primary" data-act="grade">Chấm điểm</button>`);
+      else grade(false);
+      break;
+    }
+    case "grade": closeLayer(); grade(false); break;
+    case "reset": dialog("Xoá toàn bộ tiến độ?", `<p>Mọi đề đã làm và ${coveredCount(EASY)+coveredCount(HARD)} câu đã thuộc sẽ bị xoá. Không hoàn tác được.</p>`, `<button class="btn btn-ghost" data-act="close">Giữ lại</button><button class="btn btn-dark" data-act="reset-yes">Xoá tiến độ</button>`); break;
+    case "reset-yes": { const timer = S.timer; S = blank(); S.timer = timer; save(); closeLayer(); go("home"); break; }
+  }
+});
+document.getElementById("home-btn").addEventListener("click", () => { closeLayer(); go("home"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLayer(); });
+render();
+connectLocal().then(connectRemote);
+</script>
+</body>
+</html>
