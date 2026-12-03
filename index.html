@@ -118,6 +118,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .timer.low{color:var(--bad)}
 .timer.off{font-family:"Noto Serif",serif;font-size:16px;font-weight:600;color:var(--muted)}
 .bar{display:none}
+.q-meta .known-btn{margin-left:auto}
+.known-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:3px;padding:6px 12px;min-height:40px;font-size:14px;color:var(--muted)}
+.known-btn:hover{border-color:var(--ok);color:var(--ok)}
+.known-btn .stamp{font-family:"Ma Shan Zheng",serif;font-size:18px;line-height:1;color:var(--ok)}
+.q.known .q-text{color:var(--muted);font-weight:400;margin-bottom:10px}
+.q.known .known-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:6px double var(--ok);padding:6px 0 6px 14px;color:var(--ok);font-weight:600;font-size:15px}
+.q.known .known-note .link-btn{color:var(--muted)}
+.known-seal{flex:none;width:34px;height:34px;border:2px solid var(--ok);color:var(--ok);border-radius:4px;display:grid;place-items:center;font-family:"Ma Shan Zheng",serif;font-size:20px;line-height:1;transform:rotate(-6deg);box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--ok)}
+.nav button.known{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.grid i.kn{background:var(--ok)}
+.known-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);position:relative}
+.klist{list-style:none;margin:0 0 18px;padding:0;max-height:min(55vh,420px);overflow:auto;border-top:1px solid var(--line)}
+.klist li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.klist li span{min-width:0}
+.klist .link-btn{flex:none;white-space:nowrap}
+.dialog.wide{max-width:560px}
+.rq.kq::before{background:var(--ok)}
 
 .result{padding:0 0 40px}
 .score{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:4px 0 8px}
@@ -162,6 +179,7 @@ body,button{font-feature-settings:"lnum" 1}
   .vert{font-size:34px}
 }
 @media (max-width:520px){
+  .known-btn .lbl-long{display:none}
   .page{margin:6px 2px 24px;outline-offset:3px;padding:2px 14px 8px}
   .wrap{padding:0 8px}
   .brand{font-size:17px}
@@ -206,7 +224,7 @@ function pauseOnLoad(st){ if (st.test && !st.result && st.test.deadline){ st.tes
 let screen = S.result ? "result" : "home";
 let tick = null;
 
-function blank(){ return {round:1, covered:{}, passes:{}, testNo:0, test:null, result:null, timer:true, passedTests:0}; }
+function blank(){ return {round:1, covered:{}, passes:{}, testNo:0, test:null, result:null, timer:true, passedTests:0, known:{}}; }
 /* Progress lives only in IndexedDB. Writes are chained so they land in order.
    navigator.storage.persist() asks the browser not to evict the data when space runs low. */
 const IDB_NAME = "cuu-duong-than-cong";
@@ -260,7 +278,7 @@ async function boot(){
   }catch(e){ idbOk = false; }
   const legacy = takeLegacy();
   if (legacy && (!stored || (legacy.updatedAt || 0) > (stored.updatedAt || 0))) stored = legacy;
-  if (stored && stored.covered) S = pauseOnLoad(Object.assign(blank(), stored));
+  if (stored && stored.covered){ S = pauseOnLoad(Object.assign(blank(), stored)); if (!S.known) S.known = {}; }
   if (legacy && idbOk){
     await idbPut(JSON.stringify(S));
     if (idbOk){ try{ localStorage.removeItem(KEY); }catch(e){} }
@@ -276,8 +294,8 @@ function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&l
 /* Draw n questions from a pool: questions not yet mastered this round first,
    then fill with the least-practised mastered ones. Avoid near-duplicates in one test when possible. */
 function draw(pool, n, used){
-  const fresh = shuffle(pool.filter(id => !S.covered[id]));
-  const old = shuffle(pool.filter(id => S.covered[id])).sort((a,b) => (S.passes[a]||0) - (S.passes[b]||0));
+  const fresh = shuffle(pool.filter(id => !isCovered(id)));
+  const old = shuffle(pool.filter(id => isCovered(id))).sort((a,b) => (S.passes[a]||0) - (S.passes[b]||0));
   const order = fresh.concat(old), picked = [], skipped = [];
   for (const id of order){
     if (picked.length >= n) break;
@@ -289,7 +307,7 @@ function draw(pool, n, used){
   return picked;
 }
 function newTest(){
-  if (EASY.every(id => S.covered[id]) && HARD.every(id => S.covered[id])){ S.round++; S.covered = {}; }
+  if (EASY.every(isCovered) && HARD.every(isCovered)){ S.round++; S.covered = {}; }
   const used = new Set();
   const ids = draw(HARD, TEST_HARD, used).concat(draw(EASY, TEST_EASY, used));
   S.testNo++;
@@ -316,10 +334,11 @@ function startAttempt(){
 }
 function grade(timedOut){
   const t = S.test; let right = 0; const wrong = [];
-  t.order.forEach(id => { if (t.ans[id] === byId[id].a) right++; else wrong.push(id); });
+  const known = t.order.filter(id => S.known[id]);
+  t.order.forEach(id => { if (S.known[id] || t.ans[id] === byId[id].a) right++; else wrong.push(id); });
   const pass = right === TEST_SIZE;
   if (pass){ t.ids.forEach(id => { S.covered[id] = true; S.passes[id] = (S.passes[id]||0) + 1; }); S.passedTests++; }
-  S.result = {right, wrong, pass, timedOut:!!timedOut, used: Date.now() - t.started, ans: Object.assign({}, t.ans), order: t.order.slice(), perm: t.perm, attempt: t.attempt};
+  S.result = {right, wrong, known, pass, timedOut:!!timedOut, used: Date.now() - t.started, ans: Object.assign({}, t.ans), order: t.order.slice(), perm: t.perm, attempt: t.attempt};
   t.deadline = null;
   save();
   go("result");
@@ -330,7 +349,10 @@ function go(s){
   if (screen === "test" && s !== "test" && t && t.deadline){ t.remaining = Math.max(0, t.deadline - Date.now()); t.deadline = null; save(); }
   if (s === "test" && t && !S.result){ if (S.timer && !t.deadline) t.deadline = Date.now() + (t.remaining != null ? t.remaining : TIME_LIMIT); if (!S.timer) t.deadline = null; t.remaining = null; save(); }
   screen = s; render(); window.scrollTo({top:0}); }
-function coveredCount(pool){ return pool.filter(id => S.covered[id]).length; }
+function isCovered(id){ return !!(S.covered[id] || S.known[id]); }
+function coveredCount(pool){ return pool.filter(isCovered).length; }
+function knownCount(){ return Object.keys(S.known).length; }
+function doneCount(t){ return t.order.filter(id => S.known[id] || t.ans[id] !== undefined).length; }
 function fmt(ms){ ms = Math.max(0, ms); const s = Math.ceil(ms/1000); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 
 function timerSwitch(){
@@ -339,13 +361,14 @@ function timerSwitch(){
 
 function mapCard(){
   const cur = new Set(S.test && !(S.result && S.result.pass) ? S.test.ids : []);
-  const cells = pool => pool.map(id => `<i class="${S.covered[id] ? "on" : cur.has(id) ? "cur" : ""}" title="Câu ${id}"></i>`).join("");
+  const cells = pool => pool.map(id => `<i class="${S.known[id] ? "kn" : S.covered[id] ? "on" : cur.has(id) ? "cur" : ""}" title="Câu ${id}${S.known[id] ? ", tự đánh dấu đã thuộc" : ""}"></i>`).join("");
   const total = coveredCount(EASY) + coveredCount(HARD);
   return `<section class="mapcard" aria-label="Tiến độ phủ kho câu hỏi">
     <div class="maphead"><strong>${total}<span style="font-size:20px;color:var(--muted)">/${BANK.length}</span></strong><span>câu đã thuộc${S.round > 1 ? `, vòng ${S.round}` : ""}</span></div>
     <div class="pool"><div class="pool-label"><span>Nâng cao</span><span>${coveredCount(HARD)}/${HARD.length}</span></div><div class="grid">${cells(HARD)}</div></div>
     <div class="pool"><div class="pool-label"><span>Cơ bản</span><span>${coveredCount(EASY)}/${EASY.length}</span></div><div class="grid">${cells(EASY)}</div></div>
-    <div class="legend"><span><b style="background:var(--amber)"></b>Đã thuộc (nằm trong đề đạt 30/30)</span><span><b style="box-shadow:inset 0 0 0 1.5px var(--ink)"></b>Trong đề đang làm</span><span><b style="background:var(--cell)"></b>Chưa gặp</span></div>
+    <div class="legend"><span><b style="background:var(--amber)"></b>Đã thuộc (nằm trong đề đạt 30/30)</span><span><b style="background:var(--ok)"></b>Tự đánh dấu đã thuộc, được bỏ qua</span><span><b style="box-shadow:inset 0 0 0 1.5px var(--ink)"></b>Trong đề đang làm</span><span><b style="background:var(--cell)"></b>Chưa gặp</span></div>
+    ${knownCount() ? `<div class="known-row"><span>${knownCount()} câu bạn tự đánh dấu đã thuộc</span><button class="link-btn" data-act="known-list">Xem và bỏ đánh dấu</button></div>` : ""}
   </section>`;
 }
 
@@ -358,7 +381,7 @@ function renderHome(){
     status = `<p class="s1">Chưa luyện đề nào</p><p class="s2">Cần vượt khoảng ${remainingTests} đề với 30/30 mới luyện thông ${BANK.length} câu.</p>`;
     primary = `<button class="btn btn-primary" data-act="new">Bắt đầu đề 1</button>`;
   } else if (inProgress){
-    status = `<p class="s1">Đề ${t.no}, lần làm thứ ${t.attempt}</p><p class="s2">${S.result ? `Lần trước đúng ${S.result.right}/30. Chưa đủ hỏa hầu, phải đúng trọn 30 câu mới mở được đề mới.` : `Đã chọn ${Object.keys(t.ans).length}/30 câu.`}</p>`;
+    status = `<p class="s1">Đề ${t.no}, lần làm thứ ${t.attempt}</p><p class="s2">${S.result ? `Lần trước đúng ${S.result.right}/30. Chưa đủ hỏa hầu, phải đúng trọn 30 câu mới mở được đề mới.` : `Đã xong ${doneCount(t)}/30 câu.`}</p>`;
     primary = S.result ? `<button class="btn btn-primary" data-act="retry">Làm lại đề ${t.no}</button>` : `<button class="btn btn-primary" data-act="resume">Làm tiếp đề ${t.no}</button>`;
   } else {
     status = total === BANK.length
@@ -374,6 +397,7 @@ function renderHome(){
       <div class="actions">${primary}${timerSwitch()}</div>
       <ul class="rules">
         <li>Sai một câu là công phu chưa thành: luyện lại chính đề đó, câu hỏi và đáp án được đảo trận.</li>
+        <li>Câu nào đã thuộc thì bấm "Đã thuộc" ngay trong đề: từ đó câu ấy được bỏ qua và luôn tính là đúng. Bấm "Bỏ đánh dấu" để luyện lại.</li>
         <li>Luyện xong thì bấm Hoàn thành để chấm. Bật tính giờ thì chỉ có 10 phút, hết giờ bài tự được chấm.</li>
         <li id="store-note">Công lực chỉ được ghi trên trình duyệt này. Đăng nhập Claude để giữ tiến độ khi đổi máy.</li>
       </ul>
@@ -382,38 +406,44 @@ function renderHome(){
   </div>`;
 }
 
-function renderTest(){
-  const t = S.test, answered = Object.keys(t.ans).length;
-  const qs = t.order.map((id, i) => {
-    const q = byId[id], chosen = t.ans[id];
-    const opts = t.perm[id].map((oi, k) => `<button class="opt" role="radio" aria-checked="${chosen === oi}" data-act="pick" data-q="${id}" data-o="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("");
-    return `<article class="q" id="q${i+1}">
-      <div class="q-meta"><span class="q-no">Câu ${i+1}</span><span class="tag ${q.h ? "h" : "e"}">${q.h ? "Nâng cao" : "Cơ bản"}</span></div>
+function renderQ(id, i){
+  const t = S.test, q = byId[id], chosen = t.ans[id], tag = `<span class="tag ${q.h ? "h" : "e"}">${q.h ? "Nâng cao" : "Cơ bản"}</span>`;
+  if (S.known[id]) return `<article class="q known" id="q${i+1}">
+      <div class="q-meta"><span class="q-no">Câu ${i+1}</span>${tag}</div>
+      <p class="q-text">${esc(q.q)}</p>
+      <div class="known-note"><span class="known-seal" aria-hidden="true">熟</span><span>Đã thuộc, bỏ qua và tính là đúng</span><button class="link-btn" data-act="unknow" data-q="${id}" data-i="${i}">Bỏ đánh dấu</button></div>
+    </article>`;
+  const opts = t.perm[id].map((oi, k) => `<button class="opt" role="radio" aria-checked="${chosen === oi}" data-act="pick" data-q="${id}" data-o="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("");
+  return `<article class="q" id="q${i+1}">
+      <div class="q-meta"><span class="q-no">Câu ${i+1}</span>${tag}<button class="known-btn" data-act="know" data-q="${id}" data-i="${i}" aria-label="Đánh dấu câu ${i+1} đã thuộc, bỏ qua câu này"><span class="stamp" aria-hidden="true">熟</span><span>Đã thuộc<span class="lbl-long">, bỏ qua</span></span></button></div>
       <p class="q-text">${esc(q.q)}</p>
       <div class="opts" role="radiogroup" aria-label="Đáp án câu ${i+1}">${opts}</div>
     </article>`;
-  }).join("");
+}
+function renderTest(){
+  const t = S.test, answered = doneCount(t);
+  const qs = t.order.map((id, i) => renderQ(id, i)).join("");
   return `<div class="testlayout">
     <section>
-      <div class="testhead"><h2>Đề ${t.no}</h2><span>Lần làm thứ ${t.attempt}, 30 câu</span></div>
+      <div class="testhead"><h2>Đề ${t.no}</h2><span>Lần làm thứ ${t.attempt}, 30 câu${t.order.some(id => S.known[id]) ? `, ${t.order.filter(id => S.known[id]).length} câu đã thuộc được bỏ qua` : ""}</span></div>
       ${qs}
       <div class="actions" style="margin-top:24px"><button class="btn btn-primary" data-act="finish">Hoàn thành</button><button class="btn btn-ghost" data-act="home">Tạm dừng, về trang đầu</button></div>
     </section>
     <aside class="side">
       <div class="panel"><h3>Thời gian</h3><div id="timer-side" class="timer"></div><div style="margin-top:12px">${timerSwitch()}</div></div>
-      <div class="panel"><h3 id="answered-side">Đã chọn ${answered}/30</h3>${navGrid()}</div>
+      <div class="panel"><h3 id="answered-side">Đã xong ${answered}/30</h3>${navGrid()}</div>
       <button class="btn btn-primary" data-act="finish">Hoàn thành</button>
     </aside>
   </div>
   <div class="bar">
-    <button class="info" data-act="sheet"><b id="answered-bar">${answered}/30 đã chọn</b><span>Chạm để xem danh sách câu</span></button>
+    <button class="info" data-act="sheet"><b id="answered-bar">${answered}/30 đã xong</b><span>Chạm để xem danh sách câu</span></button>
     <span class="t" id="timer-bar"></span>
     <button class="btn btn-primary" data-act="finish">Hoàn thành</button>
   </div>`;
 }
 function navGrid(){
   const t = S.test;
-  return `<div class="nav">${t.order.map((id,i) => `<button class="${t.ans[id] !== undefined ? "done" : ""}" data-act="jump" data-i="${i+1}" aria-label="Câu ${i+1}">${i+1}</button>`).join("")}</div>`;
+  return `<div class="nav">${t.order.map((id,i) => `<button class="${S.known[id] ? "known" : t.ans[id] !== undefined ? "done" : ""}" data-act="jump" data-i="${i+1}" aria-label="Câu ${i+1}${S.known[id] ? ", đã thuộc" : ""}">${i+1}</button>`).join("")}</div>`;
 }
 
 function renderResult(){
@@ -436,6 +466,7 @@ function renderResult(){
     ${head}
     <div class="actions">${btn}<button class="btn btn-ghost" data-act="home">Xem tiến độ</button></div>
     ${r.wrong.length ? `<div class="review"><h3>Các câu sai</h3>${review}</div>` : ""}
+    ${(r.known || []).length ? `<div class="review"><h3>Câu đã thuộc được bỏ qua</h3><p style="color:var(--muted);margin:0 0 4px">${r.known.length} câu được tính là đúng mà không phải làm.</p>${r.known.map(id => `<div class="rq kq"><p class="qt">Câu ${r.order.indexOf(id) + 1}. ${esc(byId[id].q)}</p><p class="right" style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px"><span class="lbl">Đáp án đúng</span>${esc(byId[id].o[byId[id].a])}</p></div>`).join("")}</div>` : ""}
     <p style="color:var(--muted);font-size:14px;margin-top:28px">Thời gian làm: ${fmt(r.used)}</p>
   </div>`;
 }
@@ -461,15 +492,20 @@ function updateTimer(){
   if (bar){ bar.textContent = fmt(left); bar.className = "t" + (low ? " low" : ""); }
 }
 function refreshCounts(){
-  const n = Object.keys(S.test.ans).length;
+  const n = doneCount(S.test);
   const a = document.getElementById("answered-side"), b = document.getElementById("answered-bar");
-  if (a) a.textContent = `Đã chọn ${n}/30`; if (b) b.textContent = `${n}/30 đã chọn`;
+  if (a) a.textContent = `Đã xong ${n}/30`; if (b) b.textContent = `${n}/30 đã xong`;
   document.querySelectorAll(".side .nav").forEach(el => el.outerHTML = navGrid());
 }
 
 function dialog(title, body, actions){
   document.getElementById("layer").innerHTML = `<div class="scrim" data-act="close-bg"><div class="dialog sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t">${title}</h3>${body}<div class="actions">${actions}</div></div></div>`;
   const f = document.querySelector("#layer .dialog .btn-primary, #layer .dialog button"); if (f) f.focus();
+}
+function knownDialog(){
+  const ids = Object.keys(S.known).map(Number).sort((a,b) => a-b);
+  dialog(`${ids.length} câu tự đánh dấu đã thuộc`, `<p>Các câu này được bỏ qua khi làm đề và luôn tính là đúng. Bỏ đánh dấu để luyện lại.</p><ul class="klist">${ids.map(id => `<li><span>${esc(byId[id].q)}</span><button class="link-btn" data-act="unknow-list" data-q="${id}">Bỏ đánh dấu</button></li>`).join("")}</ul>`, `<button class="btn btn-ghost" data-act="close">Đóng</button>`);
+  document.querySelector("#layer .dialog").classList.add("wide");
 }
 function closeLayer(){ document.getElementById("layer").innerHTML = ""; }
 
@@ -497,15 +533,29 @@ document.addEventListener("click", e => {
       refreshCounts(); break;
     }
     case "jump": closeLayer(); document.getElementById("q" + el.dataset.i).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); break;
-    case "sheet": dialog(`Đã chọn ${Object.keys(S.test.ans).length}/30`, navGrid(), `<button class="btn btn-ghost" data-act="close">Đóng</button>`); document.querySelector("#layer .dialog .nav").style.marginBottom = "20px"; break;
+    case "sheet": dialog(`Đã xong ${doneCount(S.test)}/30`, navGrid(), `<button class="btn btn-ghost" data-act="close">Đóng</button>`); document.querySelector("#layer .dialog .nav").style.marginBottom = "20px"; break;
     case "finish": {
-      const left = TEST_SIZE - Object.keys(S.test.ans).length;
+      const left = TEST_SIZE - doneCount(S.test);
       if (left > 0) dialog(`Còn ${left} câu chưa chọn`, `<p>Câu bỏ trống sẽ tính là sai. Vẫn nộp bài để chấm?</p>`, `<button class="btn btn-ghost" data-act="close">Làm tiếp</button><button class="btn btn-primary" data-act="grade">Chấm điểm</button>`);
       else grade(false);
       break;
     }
     case "grade": closeLayer(); grade(false); break;
-    case "reset": dialog("Xoá toàn bộ tiến độ?", `<p>Mọi đề đã làm và ${coveredCount(EASY)+coveredCount(HARD)} câu đã thuộc sẽ bị xoá. Không hoàn tác được.</p>`, `<button class="btn btn-ghost" data-act="close">Giữ lại</button><button class="btn btn-dark" data-act="reset-yes">Xoá tiến độ</button>`); break;
+    case "know": case "unknow": {
+      const id = +el.dataset.q, i = +el.dataset.i;
+      if (act === "know") S.known[id] = true; else delete S.known[id];
+      save();
+      const art = document.getElementById("q" + (i+1));
+      art.outerHTML = renderQ(id, i);
+      const fresh = document.getElementById("q" + (i+1));
+      const f = fresh.querySelector(act === "know" ? '[data-act="unknow"]' : '[data-act="know"]'); if (f) f.focus({preventScroll:true});
+      const head = document.querySelector(".testhead span"), k = S.test.order.filter(x => S.known[x]).length;
+      if (head) head.textContent = `Lần làm thứ ${S.test.attempt}, 30 câu${k ? `, ${k} câu đã thuộc được bỏ qua` : ""}`;
+      refreshCounts(); break;
+    }
+    case "known-list": knownDialog(); break;
+    case "unknow-list": delete S.known[+el.dataset.q]; save(); if (knownCount()) knownDialog(); else closeLayer(); render(); break;
+    case "reset": dialog("Xoá toàn bộ tiến độ?", `<p>Mọi đề đã làm và ${coveredCount(EASY)+coveredCount(HARD)} câu đã thuộc (kể cả câu tự đánh dấu) sẽ bị xoá. Không hoàn tác được.</p>`, `<button class="btn btn-ghost" data-act="close">Giữ lại</button><button class="btn btn-dark" data-act="reset-yes">Xoá tiến độ</button>`); break;
     case "reset-yes": { const timer = S.timer; S = blank(); S.timer = timer; save(); closeLayer(); go("home"); break; }
   }
 });
